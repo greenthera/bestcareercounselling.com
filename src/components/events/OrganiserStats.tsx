@@ -47,7 +47,7 @@ export function OrganiserStats() {
 
   return (
     <section className="px-4 py-6 md:px-8 md:py-8" aria-labelledby="organiser-stats-heading">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-soft-cream px-4 py-10 sm:px-6 sm:py-12 md:px-10 md:py-14">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-soft-cream px-4 py-10 sm:px-6 sm:py-12 md:px-10 md:py-14 isolate transform-gpu">
         <div
           className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-yellow/20 blur-3xl"
           aria-hidden="true"

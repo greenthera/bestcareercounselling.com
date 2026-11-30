@@ -231,7 +231,7 @@ export default function BestMbaExpo2026() {
 
       {/* Hero */}
       <section className="px-4 pb-4 pt-6 md:px-8 md:pt-8">
-        <div className="relative mx-auto max-w-7xl animate-reveal-in overflow-hidden rounded-[2rem] bg-brand-green text-warm-white motion-reduce:animate-none">
+        <div className="relative mx-auto max-w-7xl animate-reveal-in overflow-hidden rounded-[2rem] bg-brand-green text-warm-white motion-reduce:animate-none isolate transform-gpu">
           <div className="absolute inset-0" aria-hidden="true">
             <PlaceholderVisual
               label=""
@@ -402,7 +402,7 @@ export default function BestMbaExpo2026() {
       <section className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-8">
         <div className="grid gap-6 lg:grid-cols-5">
           <Reveal className="lg:col-span-2">
-            <div className="flex h-full flex-col overflow-hidden rounded-[2rem] bg-soft-cream">
+            <div className="flex h-full flex-col overflow-hidden rounded-[2rem] bg-soft-cream isolate transform-gpu">
               <div className="p-7 sm:p-9">
                 <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand-green">
                   <span className="h-px w-6 bg-brand-green" aria-hidden="true" />
@@ -559,7 +559,7 @@ export default function BestMbaExpo2026() {
 
         <div className="mt-10 grid gap-5 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
           <Reveal className="lg:col-start-1 lg:row-start-1">
-            <div className="relative overflow-hidden rounded-[2rem] bg-brand-green p-7 text-warm-white sm:p-9">
+            <div className="relative overflow-hidden rounded-[2rem] bg-brand-green p-7 text-warm-white sm:p-9 isolate transform-gpu">
               <div
                 className="absolute -bottom-20 -right-20 h-56 w-56 rounded-full bg-brand-yellow/20 blur-3xl"
                 aria-hidden="true"
@@ -711,7 +711,7 @@ export default function BestMbaExpo2026() {
 
       {/* Closing CTA */}
       <section className="px-4 py-6 md:px-8 md:py-8">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-green px-6 py-14 text-center text-warm-white md:px-10 md:py-16">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-green px-6 py-14 text-center text-warm-white md:px-10 md:py-16 isolate transform-gpu">
           <div
             className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-brand-yellow/15 blur-3xl"
             aria-hidden="true"
@@ -732,7 +732,7 @@ export default function BestMbaExpo2026() {
             </p>
             <ul className="mx-auto mt-8 grid max-w-2xl grid-cols-1 gap-3 text-left text-sm sm:grid-cols-2">
               {[
-                { icon: Phone, label: 'Phone / WhatsApp', value: expoDetails.phoneDisplay },
+                { icon: Phone, label: 'Phone / WhatsApp', value: expoDetails.phoneDisplay, href: expoDetails.phoneHref },
                 { icon: CalendarDays, label: 'Event date', value: expoDetails.shortDateLabel },
                 { icon: Clock, label: 'Event time', value: expoDetails.shortTimeLabel },
                 { icon: MapPin, label: 'Venue', value: `${expoDetails.venueName}, Piplod` },
@@ -745,7 +745,17 @@ export default function BestMbaExpo2026() {
                     </span>
                     <div className="min-w-0">
                       <p className="text-xs text-warm-white/60">{item.label}</p>
-                      <p className="mt-0.5 font-semibold leading-snug">{item.value}</p>
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          data-location="expo-contact-call"
+                          className="mt-0.5 block font-semibold leading-snug underline-offset-4 hover:text-brand-yellow hover:underline"
+                        >
+                          {item.value}
+                        </a>
+                      ) : (
+                        <p className="mt-0.5 font-semibold leading-snug">{item.value}</p>
+                      )}
                     </div>
                   </li>
                 )
@@ -791,7 +801,7 @@ export default function BestMbaExpo2026() {
       </section>
       {/* Registration */}
       <section id="register" className="scroll-mt-24 px-4 py-6 md:px-8 md:py-8">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-green px-6 py-12 text-warm-white md:px-10 md:py-16">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-green px-6 py-12 text-warm-white md:px-10 md:py-16 isolate transform-gpu">
           <div
             className="absolute -right-20 top-10 h-72 w-72 rounded-full bg-brand-yellow/15 blur-3xl"
             aria-hidden="true"

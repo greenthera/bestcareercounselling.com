@@ -29,6 +29,7 @@ describe('BestMbaExpo2026 page', () => {
       'href',
       expect.stringContaining('google.com/maps'),
     )
+    expect(screen.getAllByRole('link', { name: '+91 8758175187' }).every((a) => a.getAttribute('href') === 'tel:+918758175187')).toBe(true)
     expect(document.title).toBe('Best MBA Expo 2026 Surat – Meet 20+ Colleges')
     expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
       'href',
