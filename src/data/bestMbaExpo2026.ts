@@ -1,3 +1,23 @@
+import riimLogo from '@/assets/expo-logos/riim.webp'
+import pcuLogo from '@/assets/expo-logos/pcu.webp'
+import mileLogo from '@/assets/expo-logos/mile.webp'
+import ismsLogo from '@/assets/expo-logos/isms.webp'
+import asmLogo from '@/assets/expo-logos/asm.webp'
+import iesLogo from '@/assets/expo-logos/ies.webp'
+import timsrLogo from '@/assets/expo-logos/timsr.webp'
+import aerenLogo from '@/assets/expo-logos/aeren.webp'
+import itmLogo from '@/assets/expo-logos/itm.webp'
+import uaiLogo from '@/assets/expo-logos/uai.webp'
+import auroLogo from '@/assets/expo-logos/auro.webp'
+import alampatLogo from '@/assets/expo-logos/alampat.webp'
+import allianceLogo from '@/assets/expo-logos/alliance.webp'
+import iilmLogo from '@/assets/expo-logos/iilm.webp'
+import doonLogo from '@/assets/expo-logos/doon.webp'
+import vikrantLogo from '@/assets/expo-logos/vikrant.webp'
+import bssLogo from '@/assets/expo-logos/bss.webp'
+import gotoLogo from '@/assets/expo-logos/goto.png'
+import brookstoneLogo from '@/assets/expo-logos/brookstone.webp'
+
 // Content for the Best MBA Expo 2026 event page (/events/best-mba-expo-2026).
 // Kept in one place so the event details in the hero, venue section, registration form
 // and Event JSON-LD can't drift apart. The FAQs live with the other FAQs in faqs.ts.
@@ -48,6 +68,8 @@ export interface ExpoInstitution {
   city?: string
   /** Official website, from the institution directory in the expo brief. */
   url?: string
+  /** Logo downloaded from the institution's official website. */
+  logo?: string
   /** Shown as a small tag when the institution isn't an MBA degree-awarding university. */
   category?: string
 }
@@ -61,39 +83,39 @@ export const INSTITUTION_REGIONS: ExpoRegion[] = [
   {
     region: 'Pune',
     institutions: [
-      { name: 'Ramachandran International Institute of Management', short: 'RIIM', city: 'Pune', url: 'https://riimpune.edu.in' },
-      { name: 'Pimpri Chinchwad University', short: 'PCU', city: 'Pune', url: 'https://pcu.edu.in' },
-      { name: 'Lexicon Management Institute of Leadership and Excellence', short: 'MILE', city: 'Pune', url: 'https://lexiconmile.com' },
-      { name: 'ISMS Group of Institutions', short: 'ISMS', city: 'Pune', url: 'https://ismspune.in' },
-      { name: 'ASM Group of Institutes', short: 'ASM', city: 'Pune', url: 'https://asmgroup.edu.in' },
+      { name: 'Ramachandran International Institute of Management', short: 'RIIM', logo: riimLogo, city: 'Pune', url: 'https://riimpune.edu.in' },
+      { name: 'Pimpri Chinchwad University', short: 'PCU', logo: pcuLogo, city: 'Pune', url: 'https://pcu.edu.in' },
+      { name: 'Lexicon Management Institute of Leadership and Excellence', short: 'MILE', logo: mileLogo, city: 'Pune', url: 'https://lexiconmile.com' },
+      { name: 'ISMS Group of Institutions', short: 'ISMS', logo: ismsLogo, city: 'Pune', url: 'https://ismspune.in' },
+      { name: 'ASM Group of Institutes', short: 'ASM', logo: asmLogo, city: 'Pune', url: 'https://asmgroup.edu.in' },
     ],
   },
   {
     region: 'Mumbai region',
     institutions: [
-      { name: "IES's Management College and Research Centre", short: 'IES', city: 'Mumbai', url: 'https://mcrc.ies.edu' },
-      { name: 'Thakur Institute of Management Studies & Research', short: 'TIMSR', city: 'Mumbai', url: 'https://thakureducation.org' },
-      { name: 'Aeren Business School', short: 'ABS', city: 'Mumbai', url: 'https://aerenbschool.com' },
-      { name: 'ITM Business School', short: 'ITM', city: 'Navi Mumbai', url: 'https://itm.edu' },
-      { name: 'Universal AI University', short: 'UAI', city: 'Karjat', url: 'https://universalai.in' },
+      { name: "IES's Management College and Research Centre", short: 'IES', logo: iesLogo, city: 'Mumbai', url: 'https://www.mcrc.ies.edu' },
+      { name: 'Thakur Institute of Management Studies & Research', short: 'TIMSR', logo: timsrLogo, city: 'Mumbai', url: 'https://thakureducation.org' },
+      { name: 'Aeren Business School', short: 'ABS', logo: aerenLogo, city: 'Mumbai', url: 'https://aerenbschool.com' },
+      { name: 'ITM Business School', short: 'ITM', logo: itmLogo, city: 'Navi Mumbai', url: 'https://itm.edu' },
+      { name: 'Universal AI University', short: 'UAI', logo: uaiLogo, city: 'Karjat', url: 'https://universalai.in' },
     ],
   },
   {
     region: 'Gujarat',
     institutions: [
-      { name: 'Auro University', short: 'AURO', city: 'Surat' },
-      { name: 'Alampat Complete Business School', short: 'ACBS', city: 'Gandhinagar', url: 'https://alampatcompletebusiness.school' },
+      { name: 'Auro University', short: 'AURO', logo: auroLogo, city: 'Surat', url: 'https://www.aurouniversity.edu.in' },
+      { name: 'Alampat Complete Business School', short: 'ACBS', logo: alampatLogo, city: 'Gandhinagar', url: 'https://alampatcompletebusiness.school' },
     ],
   },
   {
     region: 'Across India',
     institutions: [
-      { name: 'Alliance University – School of Business', short: 'AU', city: 'Bengaluru', url: 'https://alliance.edu.in' },
-      { name: 'IILM University', short: 'IILM', city: 'Delhi NCR', url: 'https://iilm.edu' },
-      { name: 'Doon Business School', short: 'DBS', city: 'Dehradun', url: 'https://doonbusinessschool.com' },
-      { name: 'Vikrant University', short: 'VU', city: 'Gwalior', url: 'https://vikrantuniversity.ac.in' },
-      { name: 'Goto Overseas Studies', short: 'GOS', city: 'Indore', category: 'International education' },
-      { name: 'BSS Foundation – School of Management', short: 'BSS', url: 'https://bssfoundation.net' },
+      { name: 'Alliance University – School of Business', short: 'AU', logo: allianceLogo, city: 'Bengaluru', url: 'https://alliance.edu.in' },
+      { name: 'IILM University', short: 'IILM', logo: iilmLogo, city: 'Delhi NCR', url: 'https://iilm.edu' },
+      { name: 'Doon Business School', short: 'DBS', logo: doonLogo, city: 'Dehradun', url: 'https://doonbusinessschool.com' },
+      { name: 'Vikrant University', short: 'VU', logo: vikrantLogo, city: 'Gwalior', url: 'https://vikrantuniversity.ac.in' },
+      { name: 'Goto Overseas Studies', short: 'GOS', logo: gotoLogo, city: 'Indore', url: 'https://www.gostudyoverseas.in', category: 'International education' },
+      { name: 'BSS Foundation – School of Management', short: 'BSS', logo: bssLogo, url: 'https://bssfoundation.net' },
     ],
   },
   {
@@ -101,9 +123,9 @@ export const INSTITUTION_REGIONS: ExpoRegion[] = [
     institutions: [
       {
         name: 'Brookstone Institute of Global Studies',
-        short: 'BIGS',
+        short: 'BIGS', logo: brookstoneLogo,
         city: 'Dubai',
-        url: 'https://brookstone.ae',
+        url: 'https://www.brookstone.ae',
         category: 'International professional management education',
       },
     ],

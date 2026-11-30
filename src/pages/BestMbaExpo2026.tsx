@@ -59,6 +59,7 @@ import {
   MBA_SPECIALISATIONS,
   OTHER_PROGRAMMES,
   SCHEDULE,
+  type ExpoInstitution,
 } from '@/data/bestMbaExpo2026'
 import { buildGoogleMapsEmbedUrl, buildGoogleMapsSearchUrl } from '@/lib/maps'
 import { buildWhatsAppUrl } from '@/lib/whatsapp'
@@ -149,6 +150,33 @@ const REGISTRATION_PERKS = [
   { icon: Layers, title: `${INSTITUTIONS.length}+ institutions`, text: 'Compare MBA and PGDM options in one visit.' },
   { icon: UserCheck, title: 'Personal guidance', text: 'One-on-one admission counselling on the day.' },
 ]
+
+function InstitutionLogo({ institution, size = 'md' }: { institution: ExpoInstitution; size?: 'sm' | 'md' }) {
+  const box = size === 'sm' ? 'h-9 w-20 rounded-full px-2' : 'h-14 w-24 rounded-xl px-2 sm:w-28'
+  if (!institution.logo) {
+    return (
+      <span
+        className={`flex shrink-0 items-center justify-center bg-brand-yellow/25 text-[11px] font-bold tracking-wide text-ink ${box}`}
+        aria-hidden="true"
+      >
+        {institution.short}
+      </span>
+    )
+  }
+  return (
+    <span
+      className={`flex shrink-0 items-center justify-center border border-neutral-border bg-white py-1 ${box}`}
+    >
+      <img
+        src={institution.logo}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-contain"
+      />
+    </span>
+  )
+}
 
 function RegisterLink({ className = '' }: { className?: string }) {
   return (
@@ -359,9 +387,7 @@ export default function BestMbaExpo2026() {
                       key={`${institution.name}-${setIndex}`}
                       className="flex items-center gap-2.5 whitespace-nowrap rounded-full border border-neutral-border bg-white py-1.5 pl-1.5 pr-4 text-sm font-medium text-ink shadow-sm"
                     >
-                      <span className="rounded-full bg-brand-yellow/30 px-2.5 py-1 text-[11px] font-bold tracking-wide">
-                        {institution.short}
-                      </span>
+                      <InstitutionLogo institution={institution} size="sm" />
                       {institution.name}
                     </li>
                   ))}
@@ -485,12 +511,7 @@ export default function BestMbaExpo2026() {
                     <ul className="mt-4 divide-y divide-neutral-border">
                       {group.institutions.map((institution) => (
                         <li key={institution.name} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-                          <span
-                            className="flex h-11 w-14 shrink-0 items-center justify-center rounded-xl bg-brand-yellow/25 px-1 text-[11px] font-bold tracking-wide text-ink"
-                            aria-hidden="true"
-                          >
-                            {institution.short}
-                          </span>
+                          <InstitutionLogo institution={institution} />
                           <div className="min-w-0">
                             {institution.url ? (
                               <a
