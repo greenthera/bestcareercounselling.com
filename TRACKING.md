@@ -79,12 +79,13 @@ above).
 | `school-student-career-assessment` | School Student Career Assessment | `Parent Name`, `Student Class` — one per line |
 | `parent-career-clarity-assessment` | Parent Career Clarity Assessment | `Child Name`, `Child Class` — one per line |
 | `parent-career-clarity-callback` | The separate "Want Us to Call You?" form on that page's result screen | `Child Name`, `Child Class`, `Reason` — one per line |
+| `best-mba-expo-2026` | Best MBA Expo 2026 event page registration form (`/events/best-mba-expo-2026`) | `Event`, `Qualification`, `Graduation Year`, `Interested Course`, `Budget`, `Preferred College Location`, `City` — one per line, blank fields omitted |
 
 Redirects to WhatsApp with a tagged `Ref:` code on submit: `hero`, `footer`,
 `contact-page`, `what-we-do-{service-id}`, `assessment`, `parent-career-clarity-callback`.
 Saves the lead and continues to its own result screen instead (no redirect):
 `online-admissions`, `school-student-career-assessment`,
-`parent-career-clarity-assessment` — these three still have their own, separate
+`parent-career-clarity-assessment`, `best-mba-expo-2026` (its success screen offers an optional "Confirm on WhatsApp" link tagged with the Ref code) — the first three still have their own, separate
 WhatsApp links further down the page, untagged with a Ref code (see "Follow-up" below
 if that's worth changing).
 

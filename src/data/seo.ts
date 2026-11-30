@@ -87,6 +87,14 @@ export const pageSeo = {
       "A free 3-4 minute assessment for parents. Answer 12 quick questions to see how clear you are about your child's career direction.",
     path: '/parent-career-clarity-assessment',
   },
+  bestMbaExpo2026: {
+    title: 'Best MBA Expo 2026 Surat – Meet 20+ Colleges',
+    description:
+      'Attend Best MBA Expo 2026 in Surat on 20 December. Meet MBA and PGDM college representatives, explore management courses and get admission guidance. Free registration.',
+    path: '/events/best-mba-expo-2026',
+    keywords:
+      'MBA Expo in Surat 2026, MBA admission fair Surat, MBA colleges exhibition Surat, PGDM colleges in Surat, MBA admission counselling Gujarat, MBA Expo near Piplod Surat',
+  },
   privacyPolicy: {
     title: 'Privacy Policy | Best Career Counselling',
     description: 'How Best Career Counselling collects, uses and protects your personal information.',

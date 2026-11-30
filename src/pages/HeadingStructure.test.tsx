@@ -14,6 +14,7 @@ import ParentCareerClarityAssessment from './ParentCareerClarityAssessment'
 import PrivacyPolicy from './PrivacyPolicy'
 import Terms from './Terms'
 import NotFound from './NotFound'
+import BestMbaExpo2026 from './BestMbaExpo2026'
 
 describe('Page heading hierarchy', () => {
   it.each([
@@ -30,6 +31,7 @@ describe('Page heading hierarchy', () => {
     ['PrivacyPolicy', PrivacyPolicy],
     ['Terms', Terms],
     ['NotFound', NotFound],
+    ['BestMbaExpo2026', BestMbaExpo2026],
   ])('%s has one primary heading and no skipped heading levels', (_name, Page) => {
     const { container } = render(<MemoryRouter><Page /></MemoryRouter>)
     const headings = Array.from(container.querySelectorAll('h1, h2, h3, h4, h5, h6'))

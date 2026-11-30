@@ -19,6 +19,7 @@ export const STATIC_ROUTES = [
   { path: '/school-student-career-assessment', priority: '0.7', changefreq: 'monthly' },
   { path: '/parent-career-clarity-assessment', priority: '0.7', changefreq: 'monthly' },
   { path: '/blogs', priority: '0.7', changefreq: 'weekly' },
+  { path: '/events/best-mba-expo-2026', priority: '0.8', changefreq: 'weekly' },
   { path: '/contact-us', priority: '0.6', changefreq: 'monthly' },
   { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
   { path: '/terms', priority: '0.3', changefreq: 'yearly' },

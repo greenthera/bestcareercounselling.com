@@ -519,3 +519,17 @@ export const onlineAdmissionsFaqs: Faq[] = [
       'Fees vary significantly by university, program and specialization. Ask us for the current fee structure and payment options for the programs you are considering.',
   },
 ]
+
+export const bestMbaExpo2026Faqs: Faq[] = [
+  { question: 'Is registration for Best MBA Expo 2026 free?', answer: 'Yes, visitor registration is free. Pre-registration is required, so please register online before the event.' },
+  { question: 'When is the expo?', answer: 'Best MBA Expo 2026 takes place on Sunday, 20 December 2026.' },
+  { question: 'What are the timings?', answer: 'The expo is open from 10 AM to 8 PM, and you can visit at any time during these hours.' },
+  { question: 'Where is it happening?', answer: 'At 1990 By Crazy Bite, Dumas Road, near Kargil Chowk, Himgiri Society, Piplod, Surat, Gujarat 395007.' },
+  { question: 'Who can attend?', answer: 'Graduates, final-year students, working professionals and parents.' },
+  { question: 'Which courses will be showcased?', answer: 'MBA, PGDM, management and other programmes offered by the participating institutions.' },
+  { question: 'Can parents attend?', answer: 'Yes, parents are welcome.' },
+  { question: 'Can I meet college representatives?', answer: 'Yes, visitors can interact directly with representatives of the participating institutions.' },
+  { question: 'Are scholarships available?', answer: 'Please ask the participating institutions directly about their current scholarship policies.' },
+  { question: 'Is there a special offer?', answer: 'Special application-form benefits and discounts are available for the first 50 eligible pre-registered students, subject to applicable college offers and conditions.' },
+  { question: 'What should I bring?', answer: 'Your academic details and entrance exam scores, if available, are useful for counselling.' },
+]

@@ -19,18 +19,41 @@ const PHOTOS = [
   { label: 'A group discussing materials at a workshop', src: reviewingDocuments, tile: 'lg:col-span-2 lg:row-span-1' },
 ]
 
-export function AdmissionsGallery() {
+interface AdmissionsGalleryProps {
+  heading?: string
+  /** The highlighted (green) end of the heading. */
+  highlight?: string
+  description?: string
+  /** Optional list of named events, shown as tags under the description. */
+  pastEvents?: string[]
+}
+
+export function AdmissionsGallery({
+  heading = 'Moments from our',
+  highlight = 'events',
+  description = "A look back at the sessions, seminars, and gatherings we've been part of.",
+  pastEvents,
+}: AdmissionsGalleryProps = {}) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-14 md:px-8 md:py-20">
       <Reveal>
         <h2 className="text-center text-3xl font-bold text-ink md:text-4xl">
-          Moments from our <span className="text-brand-green">events</span>
+          {heading} <span className="text-brand-green">{highlight}</span>
         </h2>
         <p className="mt-2 text-center text-muted-ink">
-          A look back at the sessions, seminars, and gatherings we've been part of.
+          {description}
         </p>
+        {pastEvents && pastEvents.length > 0 && (
+          <ul className="mx-auto mt-5 flex max-w-4xl flex-wrap justify-center gap-2">
+            {pastEvents.map((event) => (
+              <li key={event} className="rounded-full bg-green-tint px-3.5 py-1.5 text-sm font-medium text-brand-green">
+                {event}
+              </li>
+            ))}
+          </ul>
+        )}
       </Reveal>
 
       <div className="mt-9 grid grid-cols-2 gap-3.5 lg:grid-cols-4 lg:auto-rows-[240px] lg:gap-4">

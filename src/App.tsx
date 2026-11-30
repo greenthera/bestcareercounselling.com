@@ -20,6 +20,7 @@ const Blogs = lazy(() => import('@/pages/Blogs'))
 const BlogPost = lazy(() => import('@/pages/BlogPost'))
 const SchoolStudentCareerAssessment = lazy(() => import('@/pages/SchoolStudentCareerAssessment'))
 const ParentCareerClarityAssessment = lazy(() => import('@/pages/ParentCareerClarityAssessment'))
+const BestMbaExpo2026 = lazy(() => import('@/pages/BestMbaExpo2026'))
 const PrivacyPolicy = lazy(() => import('@/pages/PrivacyPolicy'))
 const Terms = lazy(() => import('@/pages/Terms'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
@@ -47,6 +48,7 @@ export default function App() {
             <Route path="/blogs/:slug" element={<BlogPost />} />
             <Route path="/school-student-career-assessment" element={<SchoolStudentCareerAssessment />} />
             <Route path="/parent-career-clarity-assessment" element={<ParentCareerClarityAssessment />} />
+            <Route path="/events/best-mba-expo-2026" element={<BestMbaExpo2026 />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="*" element={<NotFound />} />
