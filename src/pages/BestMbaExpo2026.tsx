@@ -1,18 +1,35 @@
 import {
+  Award,
+  BadgePercent,
+  Briefcase,
   CalendarDays,
-  CheckCircle2,
   Clock,
+  Coffee,
+  Compass,
   ExternalLink,
   Gift,
+  Globe2,
   GraduationCap,
+  Handshake,
+  Layers,
+  ListChecks,
   MapPin,
+  MessagesSquare,
+  Navigation,
   Phone,
+  Plane,
+  Presentation,
+  Scale,
   Sparkles,
   Ticket,
-  Briefcase,
+  TrendingUp,
+  UserCheck,
+  Users,
+  type LucideIcon,
 } from 'lucide-react'
 import { Reveal } from '@/components/ui/reveal'
 import { PillCtaEndcap } from '@/components/ui/pill-cta-endcap'
+import { PlaceholderVisual } from '@/components/ui/placeholder-visual'
 import { PageSeo } from '@/components/seo/PageSeo'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
@@ -37,6 +54,9 @@ import {
 import { buildGoogleMapsEmbedUrl, buildGoogleMapsSearchUrl } from '@/lib/maps'
 import { buildWhatsAppUrl } from '@/lib/whatsapp'
 import { SITE_URL } from '@/lib/seo'
+import heroPhoto from '@/assets/career-counsellors-at-event.webp'
+import heroPhoto960 from '@/assets/career-counsellors-at-event-960.webp'
+import introPhoto from '@/assets/career-counselling-event-conversation.webp'
 
 const seo = pageSeo.bestMbaExpo2026
 const mapsUrl = buildGoogleMapsSearchUrl(expoDetails.mapQuery)
@@ -84,14 +104,26 @@ const INSTITUTION_STATS = [
   { value: '2', label: 'Countries' },
 ]
 
-// Shown in the hero so visitors see who's participating straight away.
-const HERO_INSTITUTIONS = INSTITUTIONS.slice(0, 8)
+const HERO_FACTS = [
+  { icon: CalendarDays, value: expoDetails.dateLabel },
+  { icon: Clock, value: expoDetails.timeLabel },
+  { icon: MapPin, value: `${expoDetails.venueName}, Piplod, Surat` },
+]
 
-const EVENT_FACTS = [
-  { icon: CalendarDays, label: 'Date', value: expoDetails.dateLabel },
-  { icon: Clock, label: 'Time', value: expoDetails.timeLabel },
-  { icon: MapPin, label: 'Venue', value: `${expoDetails.venueName}, Piplod, Surat` },
-  { icon: Ticket, label: 'Entry', value: 'Free – pre-registration required' },
+// One icon per WHY_ATTEND reason, in the same order.
+const WHY_ATTEND_ICONS: LucideIcon[] = [Users, GraduationCap, Scale, ListChecks, Compass, UserCheck, BadgePercent]
+
+// One icon per OTHER_PROGRAMMES entry, in the same order.
+const OTHER_PROGRAMME_ICONS: LucideIcon[] = [Briefcase, Globe2, Award, Plane]
+
+// One icon per SCHEDULE slot, in the same order.
+const SCHEDULE_ICONS: LucideIcon[] = [Ticket, Handshake, TrendingUp, Coffee, Presentation, MessagesSquare, ListChecks, Sparkles]
+
+const REGISTRATION_PERKS = [
+  { icon: Ticket, title: 'Free visitor entry', text: 'Registering in advance reserves your entry.' },
+  { icon: Gift, title: 'First 50 benefits', text: 'Special offers for the first 50 eligible pre-registered students.' },
+  { icon: Layers, title: `${INSTITUTIONS.length}+ institutions`, text: 'Compare MBA and PGDM options in one visit.' },
+  { icon: UserCheck, title: 'Personal guidance', text: 'One-on-one admission counselling on the day.' },
 ]
 
 function RegisterLink({ className = '' }: { className?: string }) {
@@ -107,6 +139,37 @@ function RegisterLink({ className = '' }: { className?: string }) {
   )
 }
 
+function SectionHeading({
+  eyebrow,
+  lead,
+  highlight,
+  description,
+  tone = 'light',
+}: {
+  eyebrow: string
+  lead: string
+  highlight: string
+  description?: string
+  tone?: 'light' | 'dark'
+}) {
+  const dark = tone === 'dark'
+  return (
+    <Reveal className="mx-auto max-w-2xl text-center">
+      <p
+        className={`inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] ${dark ? 'text-brand-yellow' : 'text-brand-green'}`}
+      >
+        <span className={`h-px w-6 ${dark ? 'bg-brand-yellow' : 'bg-brand-green'}`} aria-hidden="true" />
+        {eyebrow}
+        <span className={`h-px w-6 ${dark ? 'bg-brand-yellow' : 'bg-brand-green'}`} aria-hidden="true" />
+      </p>
+      <h2 className={`mt-3 text-3xl font-bold md:text-4xl ${dark ? 'text-warm-white' : 'text-ink'}`}>
+        {lead} <span className={dark ? 'text-brand-yellow' : 'text-brand-green'}>{highlight}</span>
+      </h2>
+      {description && <p className={`mt-3 ${dark ? 'text-warm-white/60' : 'text-muted-ink'}`}>{description}</p>}
+    </Reveal>
+  )
+}
+
 export default function BestMbaExpo2026() {
   return (
     <>
@@ -115,136 +178,233 @@ export default function BestMbaExpo2026() {
       <Breadcrumbs items={[{ label: 'Best MBA Expo 2026', path: seo.path }]} />
 
       {/* Hero */}
-      <section className="px-4 pb-4 pt-8 md:px-8 md:pb-6 md:pt-10">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 lg:grid-cols-6">
-          <div className="flex animate-reveal-in flex-col justify-center rounded-[2rem] border border-neutral-border bg-white p-8 motion-reduce:animate-none lg:col-span-4 lg:p-11">
-            <span className="mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-green-tint px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-brand-green">
-              <Ticket className="h-3.5 w-3.5" aria-hidden="true" />
-              Free entry · Pre-registration required
-            </span>
-            <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-ink md:text-[46px]">
-              Best MBA Expo 2026 –{' '}
-              <span className="relative inline-block whitespace-nowrap">
-                <span className="relative z-10">Surat</span>
-                <span className="absolute inset-x-0 bottom-1 -z-0 h-3 bg-brand-yellow/70" aria-hidden="true" />
-              </span>
-            </h1>
-            <p className="mt-4 text-xl font-semibold text-brand-green md:text-2xl">{expoDetails.tagline}</p>
-            <p className="mt-1 text-sm font-medium text-muted-ink">
-              Presented by <span className="font-semibold text-ink">Best Career Counselling</span>
-            </p>
-            <p className="mt-4 text-base text-muted-ink md:text-lg">
-              Explore MBA, PGDM and management education opportunities from leading institutions across India and
-              Dubai, all under one roof in Surat.
-            </p>
-            <div className="mt-5">
-              <p className="text-xs font-bold uppercase tracking-wide text-brand-green/60">Meet colleges like</p>
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {HERO_INSTITUTIONS.map((institution) => (
-                  <li
-                    key={institution.name}
-                    title={institution.name}
-                    className="rounded-full bg-brand-yellow/25 px-3 py-1 text-xs font-bold tracking-wide text-ink"
-                  >
-                    {institution.short}
-                  </li>
-                ))}
-                <li>
-                  <a
-                    href="#institutions"
-                    className="inline-block rounded-full border border-brand-green/30 px-3 py-1 text-xs font-semibold text-brand-green transition-colors hover:bg-green-tint"
-                  >
-                    +{INSTITUTIONS.length - HERO_INSTITUTIONS.length} more
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <RegisterLink />
-              <a
-                href={expoDetails.phoneHref}
-                data-location="expo-hero-call"
-                className="inline-flex items-center gap-2 rounded-full border border-neutral-border px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-brand-green hover:text-brand-green"
-              >
-                <Phone className="h-4 w-4" aria-hidden="true" />
-                {expoDetails.phoneDisplay}
-              </a>
-            </div>
+      <section className="px-4 pb-4 pt-6 md:px-8 md:pt-8">
+        <div className="relative mx-auto max-w-7xl animate-reveal-in overflow-hidden rounded-[2rem] bg-brand-green text-warm-white motion-reduce:animate-none">
+          <div className="absolute inset-0" aria-hidden="true">
+            <PlaceholderVisual
+              label=""
+              src={heroPhoto}
+              srcSet={`${heroPhoto960} 960w, ${heroPhoto} 1400w`}
+              sizes="(min-width: 1280px) 1280px, 100vw"
+              priority
+              className="opacity-25 mix-blend-luminosity"
+            />
           </div>
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-brand-green via-brand-green/95 to-brand-green/70"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-yellow/20 blur-3xl"
+            aria-hidden="true"
+          />
 
-          <div className="flex animate-reveal-in flex-col justify-between rounded-[2rem] bg-brand-green p-8 text-warm-white [animation-delay:120ms] motion-reduce:animate-none lg:col-span-2">
+          <div className="relative grid items-center gap-10 p-7 sm:p-10 lg:grid-cols-[1.35fr_1fr] lg:p-14">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-yellow">Save the date</p>
-              <p className="mt-3 text-6xl font-bold leading-none">20</p>
-              <p className="mt-1 text-2xl font-bold">December 2026</p>
-              <p className="mt-1 text-warm-white/70">Sunday · {expoDetails.shortTimeLabel}</p>
-              <div className="mt-6">
-                <EventCountdown start={expoDetails.startDate} end={expoDetails.endDate} />
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-2 rounded-full bg-brand-yellow px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-ink">
+                  <Ticket className="h-3.5 w-3.5" aria-hidden="true" />
+                  Free entry
+                </span>
+                <span className="rounded-full border border-white/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-warm-white/80">
+                  Pre-registration required
+                </span>
+              </div>
+
+              <p className="mt-6 text-sm font-medium text-warm-white/70">
+                Presented by <span className="font-semibold text-warm-white">Best Career Counselling</span>
+              </p>
+              <h1 className="mt-2 text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-[58px]">
+                <span className="block">Best MBA Expo 2026</span>{' '}
+                <span className="relative mt-1 inline-block whitespace-nowrap text-brand-yellow">
+                  Surat
+                  <svg
+                    className="absolute -bottom-2 left-0 h-3 w-full text-brand-yellow/60"
+                    viewBox="0 0 200 12"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 9 C 50 2, 150 2, 198 8" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" />
+                  </svg>
+                </span>
+              </h1>
+              <p className="mt-6 text-xl font-semibold md:text-2xl">{expoDetails.tagline}</p>
+              <p className="mt-3 max-w-xl text-base text-warm-white/70 md:text-lg">
+                Explore MBA, PGDM and management education opportunities from leading institutions across India and
+                Dubai, all under one roof in Surat.
+              </p>
+
+              <ul className="mt-7 flex flex-wrap gap-2.5">
+                {HERO_FACTS.map((fact) => {
+                  const Icon = fact.icon
+                  return (
+                    <li
+                      key={fact.value}
+                      className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur-sm"
+                    >
+                      <Icon className="h-4 w-4 shrink-0 text-brand-yellow" aria-hidden="true" />
+                      {fact.value}
+                    </li>
+                  )
+                })}
+              </ul>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <RegisterLink />
+                <a
+                  href={expoDetails.phoneHref}
+                  data-location="expo-hero-call"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-brand-yellow hover:text-brand-yellow"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  {expoDetails.phoneDisplay}
+                </a>
               </div>
             </div>
-            <div className="mt-8 space-y-3 border-t border-white/10 pt-6 text-sm">
-              <p className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" aria-hidden="true" />
-                {expoDetails.venueName}, Dumas Road, Piplod, Surat
-              </p>
-              <p className="flex items-start gap-2">
-                <Gift className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" aria-hidden="true" />
-                Special benefits for the first 50 eligible pre-registered students
-              </p>
+
+            {/* Event ticket */}
+            <div className="relative mx-auto w-full max-w-sm">
+              <div className="overflow-hidden rounded-[1.75rem] bg-white text-ink shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)]">
+                <div className="flex items-center justify-between bg-brand-yellow px-6 py-3">
+                  <span className="text-xs font-bold uppercase tracking-[0.2em]">Admit one</span>
+                  <span className="text-xs font-bold uppercase tracking-[0.2em]">Free</span>
+                </div>
+                <div className="px-6 pb-5 pt-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-ink">Save the date</p>
+                  <div className="mt-2 flex items-end gap-3">
+                    <span className="text-7xl font-bold leading-none text-brand-green">20</span>
+                    <span className="pb-1.5">
+                      <span className="block text-xl font-bold leading-tight">December</span>
+                      <span className="block text-sm text-muted-ink">2026 · Sunday</span>
+                    </span>
+                  </div>
+                  <p className="mt-3 flex items-center gap-2 text-sm font-medium">
+                    <Clock className="h-4 w-4 text-brand-green" aria-hidden="true" />
+                    {expoDetails.timeLabel}
+                  </p>
+                </div>
+
+                <div className="relative flex items-center" aria-hidden="true">
+                  <span className="absolute -left-3 h-6 w-6 rounded-full bg-brand-green" />
+                  <span className="mx-5 w-full border-t-2 border-dashed border-neutral-border" />
+                  <span className="absolute -right-3 h-6 w-6 rounded-full bg-brand-green" />
+                </div>
+
+                <div className="space-y-4 px-6 pb-6 pt-5">
+                  <EventCountdown start={expoDetails.startDate} end={expoDetails.endDate} tone="light" />
+                  <p className="flex items-start gap-2 text-sm text-muted-ink">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" aria-hidden="true" />
+                    {expoDetails.venueName}, Dumas Road, Piplod, Surat
+                  </p>
+                  <p className="flex items-start gap-2 rounded-xl bg-soft-cream p-3 text-sm font-medium">
+                    <Gift className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" aria-hidden="true" />
+                    Special benefits for the first 50 eligible pre-registered students
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Event details strip */}
-      <section className="px-4 py-4 md:px-8">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {EVENT_FACTS.map((fact, index) => {
-            const Icon = fact.icon
-            return (
-              <Reveal key={fact.label} delay={index * 80}>
-                <div className="flex h-full items-start gap-4 rounded-[1.6rem] border border-neutral-border bg-white p-5 shadow-sm">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-tint text-brand-green">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wide text-brand-green/60">{fact.label}</p>
-                    <p className="mt-1 font-semibold text-ink">{fact.value}</p>
-                  </div>
-                </div>
-              </Reveal>
-            )
-          })}
+      {/* Institutions marquee */}
+      <section className="px-4 py-6 md:px-8" aria-label="Participating institutions preview">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 md:flex-row md:items-center">
+          <div className="flex shrink-0 items-center justify-between gap-4 md:block">
+            <p className="text-sm font-semibold text-ink">
+              Meet <span className="text-brand-green">{INSTITUTIONS.length}+ institutions</span>
+              <span className="block text-xs font-medium text-muted-ink">from India &amp; Dubai</span>
+            </p>
+            <a
+              href="#institutions"
+              className="text-xs font-semibold text-brand-green underline-offset-4 hover:underline md:mt-1 md:inline-block"
+            >
+              View all →
+            </a>
+          </div>
+          <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+            <div className="flex w-max gap-3">
+              {[0, 1].map((setIndex) => (
+                <ul
+                  key={setIndex}
+                  className="flex shrink-0 gap-3 animate-marquee motion-reduce:animate-none"
+                  aria-hidden={setIndex === 1}
+                >
+                  {INSTITUTIONS.map((institution) => (
+                    <li
+                      key={`${institution.name}-${setIndex}`}
+                      className="flex items-center gap-2.5 whitespace-nowrap rounded-full border border-neutral-border bg-white py-1.5 pl-1.5 pr-4 text-sm font-medium text-ink shadow-sm"
+                    >
+                      <span className="rounded-full bg-brand-yellow/30 px-2.5 py-1 text-[11px] font-bold tracking-wide">
+                        {institution.short}
+                      </span>
+                      {institution.name}
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Intro + why attend */}
-      <section className="mx-auto max-w-6xl px-4 py-10 md:px-8 md:py-14">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-bold text-ink md:text-4xl">
-            Why <span className="text-brand-green">attend?</span>
-          </h2>
-          <p className="mt-3 font-semibold text-ink">
-            Are you planning to pursue an MBA? Confused about which college to choose? Want to compare courses,
-            understand admission requirements or speak directly with college representatives?
-          </p>
-          <p className="mt-2 text-muted-ink">
-            Best MBA Expo 2026 brings multiple educational institutions together under one roof, giving students and
-            parents an opportunity to explore management programmes, interact with admission representatives and
-            receive personalised admission guidance.
-          </p>
-        </Reveal>
-
-        <ul className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {WHY_ATTEND.map((reason, index) => (
-            <Reveal key={reason} delay={index * 70} as="li">
-              <div className="flex h-full items-start gap-3 rounded-[1.6rem] border border-neutral-border bg-white p-5 shadow-sm">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-green" aria-hidden="true" />
-                <p className="text-ink">{reason}</p>
+      {/* Why attend */}
+      <section className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-16">
+        <div className="grid gap-6 lg:grid-cols-5">
+          <Reveal className="lg:col-span-2">
+            <div className="flex h-full flex-col overflow-hidden rounded-[2rem] bg-soft-cream">
+              <div className="p-7 sm:p-9">
+                <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand-green">
+                  <span className="h-px w-6 bg-brand-green" aria-hidden="true" />
+                  Why attend
+                </p>
+                <h2 className="mt-3 text-3xl font-bold text-ink md:text-4xl">
+                  One expo. Better <span className="text-brand-green">career decisions.</span>
+                </h2>
+                <p className="mt-4 font-semibold text-ink">
+                  Are you planning to pursue an MBA? Confused about which college to choose? Want to compare courses,
+                  understand admission requirements or speak directly with college representatives?
+                </p>
+                <p className="mt-3 text-muted-ink">
+                  Best MBA Expo 2026 brings multiple educational institutions together under one roof, giving students
+                  and parents an opportunity to explore management programmes, interact with admission representatives
+                  and receive personalised admission guidance.
+                </p>
               </div>
-            </Reveal>
-          ))}
-        </ul>
+              <div className="mt-auto h-48 overflow-hidden sm:h-56">
+                <PlaceholderVisual
+                  label="A counsellor speaking with students and parents at an education event"
+                  src={introPhoto}
+                  sizes="(min-width: 1024px) 480px, 100vw"
+                />
+              </div>
+            </div>
+          </Reveal>
+
+          <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-3">
+            {WHY_ATTEND.map((reason, index) => {
+              const Icon = WHY_ATTEND_ICONS[index] ?? Sparkles
+              const isLast = index === WHY_ATTEND.length - 1
+              return (
+                <Reveal key={reason} delay={(index % 4) * 70} as="li" className={isLast ? 'sm:col-span-2' : undefined}>
+                  <div
+                    className={`group relative flex h-full items-start gap-4 overflow-hidden rounded-[1.6rem] border p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:flex-col sm:justify-between sm:gap-6 sm:p-6 ${
+                      isLast ? 'border-brand-yellow bg-brand-yellow/15' : 'border-neutral-border bg-white shadow-sm'
+                    }`}
+                  >
+                    <span className="absolute right-4 top-3 text-4xl font-bold text-ink/5" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-tint text-brand-green transition-colors duration-300 group-hover:bg-brand-green group-hover:text-warm-white">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <p className="relative pt-2 text-lg font-semibold leading-snug text-ink sm:pt-0">{reason}</p>
+                  </div>
+                </Reveal>
+              )
+            })}
+          </ul>
+        </div>
       </section>
 
       {/* Participating institutions */}
@@ -344,54 +504,63 @@ export default function BestMbaExpo2026() {
       </section>
 
       {/* Courses */}
-      <section className="mx-auto max-w-6xl px-4 py-10 md:px-8 md:py-14">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold text-ink md:text-4xl">
-            Explore your future in <span className="text-brand-green">management</span>
-          </h2>
-          <p className="mt-2 text-muted-ink">
-            Find the programme that matches your ambitions, across different specialisations and career pathways.
-          </p>
+      <section className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-16">
+        <SectionHeading
+          eyebrow="Programmes"
+          lead="Explore your future in"
+          highlight="management"
+          description="Find the programme that matches your ambitions, across different specialisations and career pathways."
+        />
+
+        <Reveal className="mt-10">
+          <div className="relative overflow-hidden rounded-[2rem] bg-brand-green p-7 text-warm-white sm:p-10">
+            <div
+              className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-brand-yellow/15 blur-3xl"
+              aria-hidden="true"
+            />
+            <div className="relative grid gap-8 lg:grid-cols-[1fr_2fr] lg:items-center">
+              <div>
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-yellow text-ink">
+                  <GraduationCap className="h-7 w-7" aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-2xl font-bold md:text-3xl">MBA &amp; PGDM</h3>
+                <p className="mt-2 text-warm-white/60">
+                  {MBA_SPECIALISATIONS.length} specialisations to explore with participating institutions.
+                </p>
+              </div>
+              <ul className="flex flex-wrap gap-2.5">
+                {MBA_SPECIALISATIONS.map((item) => (
+                  <li
+                    key={item}
+                    className="cursor-default rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium transition-colors duration-300 hover:border-brand-yellow hover:bg-brand-yellow hover:text-ink"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </Reveal>
 
-        <div className="mt-9 grid grid-cols-1 gap-4 lg:grid-cols-5">
-          <Reveal className="lg:col-span-3">
-            <div className="h-full rounded-[1.6rem] border border-neutral-border bg-white p-6 shadow-sm sm:p-7">
-              <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-green text-warm-white">
-                  <GraduationCap className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="text-xl font-semibold text-ink">MBA &amp; PGDM</h3>
-              </div>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {MBA_SPECIALISATIONS.map((item) => (
-                  <li key={item} className="rounded-full bg-green-tint px-3.5 py-1.5 text-sm text-ink">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-          <Reveal delay={100} className="lg:col-span-2">
-            <div className="h-full rounded-[1.6rem] border border-neutral-border bg-white p-6 shadow-sm sm:p-7">
-              <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-yellow text-ink">
-                  <Briefcase className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="text-xl font-semibold text-ink">Other management opportunities</h3>
-              </div>
-              <ul className="mt-5 space-y-2.5">
-                {OTHER_PROGRAMMES.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-ink">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
-        <p className="mx-auto mt-5 max-w-2xl text-center text-sm text-muted-ink">
+        <Reveal className="mt-10 text-center">
+          <h3 className="text-xl font-semibold text-ink">Other management opportunities</h3>
+        </Reveal>
+        <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {OTHER_PROGRAMMES.map((item, index) => {
+            const Icon = OTHER_PROGRAMME_ICONS[index] ?? Briefcase
+            return (
+              <Reveal key={item} delay={index * 80} as="li">
+                <div className="group flex h-full items-center gap-4 rounded-[1.6rem] border border-neutral-border bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-yellow/25 text-ink transition-colors duration-300 group-hover:bg-brand-yellow">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <p className="font-semibold leading-snug text-ink">{item}</p>
+                </div>
+              </Reveal>
+            )
+          })}
+        </ul>
+        <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-muted-ink">
           Meet institutional representatives to understand their actual programme offerings, eligibility, fees,
           scholarships and admission processes.
         </p>
@@ -399,117 +568,168 @@ export default function BestMbaExpo2026() {
 
       {/* Schedule */}
       <section className="px-4 py-8 md:px-8">
-        <div className="mx-auto max-w-7xl rounded-[2rem] bg-brand-green px-6 py-14 text-warm-white md:px-10 md:py-16">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold md:text-4xl">
-              Event <span className="text-brand-yellow">schedule</span>
-            </h2>
-            <p className="mt-2 text-warm-white/60">
-              {expoDetails.dateLabel} · {expoDetails.timeLabel} · 10 hours
-            </p>
-          </Reveal>
+        <div className="mx-auto max-w-7xl rounded-[2rem] bg-soft-cream px-6 py-14 md:px-10 md:py-16">
+          <SectionHeading
+            eyebrow={`${expoDetails.dateLabel} · 10 hours`}
+            lead="Event"
+            highlight="schedule"
+            description={`Doors open ${expoDetails.timeLabel}. Drop in at any time that suits you.`}
+          />
 
-          <ol className="mx-auto mt-10 grid max-w-4xl gap-3 sm:grid-cols-2">
-            {SCHEDULE.map((slot, index) => (
-              <Reveal key={slot.time} delay={index * 60} as="li">
-                <div className="flex h-full items-center gap-4 rounded-[1.375rem] bg-white/5 p-4 transition-colors duration-300 hover:bg-white/10">
-                  <span className="w-28 shrink-0 rounded-xl bg-brand-yellow px-3 py-2 text-center text-xs font-bold text-ink">
-                    {slot.time}
-                  </span>
-                  <p className="font-semibold">{slot.activity}</p>
-                </div>
-              </Reveal>
-            ))}
+          <ol className="relative mx-auto mt-12 max-w-3xl">
+            <div
+              className="absolute bottom-6 left-[1.375rem] top-6 w-0.5 bg-gradient-to-b from-brand-green via-brand-green to-brand-yellow sm:left-[10.875rem]"
+              aria-hidden="true"
+            />
+            {SCHEDULE.map((slot, index) => {
+              const Icon = SCHEDULE_ICONS[index] ?? Clock
+              const isBreak = slot.activity === 'Break'
+              return (
+                <Reveal key={slot.time} delay={index * 60} as="li" className="relative pb-4 last:pb-0">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+                    <p className="hidden whitespace-nowrap text-sm font-bold uppercase tracking-wide text-brand-green sm:block sm:w-32 sm:shrink-0 sm:text-right">
+                      {slot.time}
+                    </p>
+                    <div className="flex items-center gap-4 sm:flex-1">
+                      <span
+                        className={`relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full shadow-md ring-4 ring-soft-cream ${
+                          isBreak ? 'bg-white text-muted-ink' : 'bg-brand-green text-warm-white'
+                        }`}
+                      >
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <div
+                        className={`flex-1 rounded-[1.25rem] px-5 py-4 ${
+                          isBreak ? 'border border-dashed border-neutral-border bg-transparent' : 'bg-white shadow-sm'
+                        }`}
+                      >
+                        <p className="whitespace-nowrap text-xs font-bold uppercase tracking-wide text-brand-green sm:hidden">
+                          {slot.time}
+                        </p>
+                        <p className={`font-semibold ${isBreak ? 'text-muted-ink' : 'text-ink'}`}>{slot.activity}</p>
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              )
+            })}
           </ol>
-          <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-warm-white/60">
+          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted-ink">
             Proposed programme. The expo remains open throughout the 10 AM – 8 PM period, so you can visit at any time.
           </p>
         </div>
       </section>
 
       {/* Registration */}
-      <section id="register" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-10 md:px-8 md:py-14">
-        <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
-          <Reveal>
-            <h2 className="text-3xl font-bold text-ink md:text-4xl">
-              Register for <span className="text-brand-green">free!</span>
-            </h2>
-            <p className="mt-3 text-muted-ink">
-              Pre-register for Best MBA Expo 2026 and explore your future in management education. Entry is free, and
-              registering in advance reserves your visitor entry.
-            </p>
-            <div className="mt-6 flex items-start gap-3 rounded-[1.375rem] bg-soft-cream p-5">
-              <Gift className="mt-0.5 h-5 w-5 shrink-0 text-brand-green" aria-hidden="true" />
-              <p className="text-sm text-ink">
-                <span className="font-semibold">Special promotional benefits</span> for the first 50 eligible
-                pre-registered students, as per applicable college offers.
+      <section id="register" className="scroll-mt-24 px-4 py-8 md:px-8">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-green px-6 py-12 text-warm-white md:px-10 md:py-16">
+          <div
+            className="absolute -right-20 top-10 h-72 w-72 rounded-full bg-brand-yellow/15 blur-3xl"
+            aria-hidden="true"
+          />
+          <div className="relative grid gap-10 lg:grid-cols-2 lg:items-center">
+            <Reveal>
+              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand-yellow">
+                <span className="h-px w-6 bg-brand-yellow" aria-hidden="true" />
+                Free registration
               </p>
-            </div>
-            <p className="mt-6 text-lg font-bold text-ink">Your MBA journey starts here!</p>
-          </Reveal>
-          <Reveal delay={100}>
-            <EventRegistrationForm className="rounded-[2rem] border border-neutral-border bg-white p-6 shadow-sm sm:p-8" />
-          </Reveal>
+              <h2 className="mt-3 text-3xl font-bold md:text-5xl">
+                Register for <span className="text-brand-yellow">free!</span>
+              </h2>
+              <p className="mt-4 max-w-md text-warm-white/70">
+                Pre-register for Best MBA Expo 2026 and explore your future in management education.
+              </p>
+
+              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+                {REGISTRATION_PERKS.map((perk) => {
+                  const Icon = perk.icon
+                  return (
+                    <li
+                      key={perk.title}
+                      className="flex gap-4 rounded-[1.25rem] bg-white/5 p-4 transition-colors hover:bg-white/10 sm:block"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-ink">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <p className="font-semibold sm:mt-3">{perk.title}</p>
+                        <p className="mt-1 text-sm text-warm-white/60">{perk.text}</p>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+
+              <p className="mt-8 text-lg font-bold text-brand-yellow">Your MBA journey starts here!</p>
+            </Reveal>
+            <Reveal delay={100}>
+              <EventRegistrationForm className="rounded-[1.75rem] bg-white p-6 text-ink shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] sm:p-8" />
+            </Reveal>
+          </div>
         </div>
       </section>
 
       {/* Venue */}
-      <section className="mx-auto max-w-6xl px-4 py-10 md:px-8 md:py-14">
-        <Reveal className="mx-auto max-w-xl text-center">
-          <h2 className="text-3xl font-bold text-ink md:text-4xl">
-            Visit the <span className="text-brand-green">venue</span>
-          </h2>
-          <p className="mt-2 text-muted-ink">
-            Join us for a day of college discovery, career guidance and management education opportunities.
-          </p>
-        </Reveal>
+      <section className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-16">
+        <SectionHeading
+          eyebrow="Venue"
+          lead="Visit the"
+          highlight="venue"
+          description="Join us for a day of college discovery, career guidance and management education opportunities."
+        />
 
-        <div className="mt-9 grid gap-4 lg:grid-cols-2">
-          <Reveal className="flex h-full flex-col justify-center rounded-[1.6rem] border border-neutral-border bg-white p-8">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-green text-warm-white">
-              <MapPin className="h-6 w-6" aria-hidden="true" />
-            </span>
-            <p className="mt-5 text-xl font-bold text-ink">{expoDetails.venueName}</p>
-            <a
-              href={mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-location="expo-venue-directions"
-              className="mt-2 block text-muted-ink transition-colors hover:text-brand-green hover:underline"
-            >
-              {expoDetails.fullAddress}
-            </a>
-
-            <div className="mt-5 space-y-2 border-t border-neutral-border pt-5 text-sm">
-              <p className="flex items-center gap-2 text-ink">
-                <CalendarDays className="h-4 w-4 shrink-0 text-brand-green" aria-hidden="true" />
-                {expoDetails.dateLabel}
-              </p>
-              <p className="flex items-center gap-2 text-ink">
-                <Clock className="h-4 w-4 shrink-0 text-brand-green" aria-hidden="true" />
-                {expoDetails.timeLabel}
-              </p>
-              <p className="flex items-center gap-2 text-ink">
-                <Ticket className="h-4 w-4 shrink-0 text-brand-green" aria-hidden="true" />
-                Free registration
-              </p>
-              <a href={expoDetails.phoneHref} className="flex items-center gap-2 text-brand-green hover:underline">
-                <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {expoDetails.phoneDisplay}
-              </a>
-            </div>
-          </Reveal>
-
-          <Reveal delay={100} className="min-h-[280px] overflow-hidden rounded-[1.6rem] border border-neutral-border">
+        <Reveal className="mt-10">
+          <div className="relative flex flex-col overflow-hidden rounded-[2rem] border border-neutral-border bg-white shadow-sm lg:block">
             <iframe
               title="Map showing the Best MBA Expo 2026 venue in Piplod, Surat"
               src={mapEmbedUrl}
-              className="h-full min-h-[280px] w-full border-0"
+              className="order-2 h-[320px] w-full border-0 lg:h-[480px]"
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
             />
-          </Reveal>
-        </div>
+            <div className="order-1 p-6 sm:p-8 lg:absolute lg:left-6 lg:top-6 lg:w-[400px] lg:rounded-[1.6rem] lg:bg-white lg:shadow-2xl">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-green text-warm-white">
+                <MapPin className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <p className="mt-4 text-xl font-bold text-ink">{expoDetails.venueName}</p>
+              <p className="mt-1.5 text-sm text-muted-ink">{expoDetails.fullAddress}</p>
+
+              <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-neutral-border pt-5 text-sm">
+                <div>
+                  <dt className="text-xs text-muted-ink">Date</dt>
+                  <dd className="mt-0.5 font-semibold text-ink">{expoDetails.shortDateLabel}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted-ink">Timings</dt>
+                  <dd className="mt-0.5 font-semibold text-ink">{expoDetails.shortTimeLabel}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted-ink">Entry</dt>
+                  <dd className="mt-0.5 font-semibold text-ink">Free registration</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted-ink">Enquiries</dt>
+                  <dd className="mt-0.5">
+                    <a href={expoDetails.phoneHref} className="font-semibold text-brand-green hover:underline">
+                      {expoDetails.phoneDisplay}
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-location="expo-venue-directions"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-green px-5 py-2.5 text-sm font-semibold text-warm-white transition-colors hover:bg-brand-green/90"
+              >
+                <Navigation className="h-4 w-4" aria-hidden="true" />
+                Get directions
+              </a>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       <AdmissionsGallery
@@ -525,30 +745,44 @@ export default function BestMbaExpo2026() {
 
       {/* Closing CTA */}
       <section className="px-4 py-8 md:px-8">
-        <div className="mx-auto max-w-7xl rounded-[2rem] bg-brand-green px-6 py-12 text-center text-warm-white md:px-10 md:py-14">
-          <Reveal className="mx-auto max-w-2xl">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-green px-6 py-14 text-center text-warm-white md:px-10 md:py-16">
+          <div
+            className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-brand-yellow/15 blur-3xl"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-brand-yellow/10 blur-3xl"
+            aria-hidden="true"
+          />
+          <Reveal className="relative mx-auto max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-yellow">Get in touch</p>
-            <h2 className="mt-3 text-3xl font-bold md:text-4xl">
+            <h2 className="mt-3 text-3xl font-bold md:text-5xl">
               Explore your future. Meet your college. <span className="text-brand-yellow">Make your move.</span>
             </h2>
-            <p className="mt-3 text-warm-white/60">
+            <p className="mt-4 text-warm-white/60">
               <span className="font-semibold text-warm-white">Best Career Counselling</span> – Organiser of Best MBA
               Expo 2026, Surat.
             </p>
-            <dl className="mx-auto mt-6 grid max-w-xl gap-3 text-left text-sm sm:grid-cols-2">
+            <dl className="mx-auto mt-8 grid max-w-2xl grid-cols-2 gap-3 text-left text-sm lg:grid-cols-4">
               {[
-                { label: 'Phone / WhatsApp', value: expoDetails.phoneDisplay },
-                { label: 'Event date', value: expoDetails.shortDateLabel },
-                { label: 'Event time', value: expoDetails.shortTimeLabel },
-                { label: 'Venue', value: `${expoDetails.venueName}, Piplod, Surat, Gujarat` },
-              ].map((item) => (
-                <div key={item.label} className="rounded-xl bg-white/5 px-4 py-3">
-                  <dt className="text-xs text-warm-white/60">{item.label}</dt>
-                  <dd className="mt-0.5 font-semibold">{item.value}</dd>
-                </div>
-              ))}
+                { icon: Phone, label: 'Phone / WhatsApp', value: expoDetails.phoneDisplay },
+                { icon: CalendarDays, label: 'Event date', value: expoDetails.shortDateLabel },
+                { icon: Clock, label: 'Event time', value: expoDetails.shortTimeLabel },
+                { icon: MapPin, label: 'Venue', value: `${expoDetails.venueName}, Piplod` },
+              ].map((item) => {
+                const Icon = item.icon
+                return (
+                  <div key={item.label} className="rounded-2xl bg-white/5 p-4">
+                    <dt className="text-xs text-warm-white/60">
+                      <Icon className="mb-2 h-4 w-4 text-brand-yellow" aria-hidden="true" />
+                      {item.label}
+                    </dt>
+                    <dd className="mt-0.5 font-semibold">{item.value}</dd>
+                  </div>
+                )
+              })}
             </dl>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <RegisterLink />
               <a
                 href={whatsAppUrl}

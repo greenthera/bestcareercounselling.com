@@ -6,6 +6,8 @@ interface EventCountdownProps {
   start: string
   /** ISO end time — after this the countdown is replaced by an "event has ended" note. */
   end: string
+  /** 'dark' for a green background (default), 'light' for a white card. */
+  tone?: 'dark' | 'light'
 }
 
 function remaining(ms: number) {
@@ -20,7 +22,7 @@ function remaining(ms: number) {
 // Counts down to the event. Renders nothing while prerendering / hydrating, since the
 // time left depends on the visitor's clock and would otherwise cause a hydration
 // mismatch (and bake a stale countdown into the static HTML).
-export function EventCountdown({ start, end }: EventCountdownProps) {
+export function EventCountdown({ start, end, tone = 'dark' }: EventCountdownProps) {
   const hydrated = useHydrated()
   const [now, setNow] = useState(() => Date.now())
 
@@ -31,14 +33,17 @@ export function EventCountdown({ start, end }: EventCountdownProps) {
 
   if (!hydrated) return null
 
+  const light = tone === 'light'
+  const noteClass = light ? 'text-sm font-semibold text-brand-green' : 'text-sm font-semibold text-brand-yellow'
+
   const startMs = new Date(start).getTime()
   const endMs = new Date(end).getTime()
 
   if (now >= endMs) {
-    return <p className="text-sm font-semibold text-brand-yellow">This event has ended. Thank you for joining us!</p>
+    return <p className={noteClass}>This event has ended. Thank you for joining us!</p>
   }
   if (now >= startMs) {
-    return <p className="text-sm font-semibold text-brand-yellow">Happening now – walk in until 8 PM!</p>
+    return <p className={noteClass}>Happening now – walk in until 8 PM!</p>
   }
 
   const { days, hours, minutes } = remaining(startMs - now)
@@ -50,12 +55,20 @@ export function EventCountdown({ start, end }: EventCountdownProps) {
 
   return (
     <div role="timer" aria-label={`${days} days, ${hours} hours and ${minutes} minutes to go`}>
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-warm-white/60">Starts in</p>
+      <p
+        className={`text-xs font-semibold uppercase tracking-[0.2em] ${light ? 'text-muted-ink' : 'text-warm-white/60'}`}
+      >
+        Starts in
+      </p>
       <div className="mt-2 grid grid-cols-3 gap-2" aria-hidden="true">
         {units.map((unit) => (
-          <div key={unit.label} className="rounded-xl bg-white/10 px-2 py-2 text-center">
-            <span className="block text-2xl font-bold tabular-nums text-brand-yellow">{unit.value}</span>
-            <span className="block text-[11px] text-warm-white/70">{unit.label}</span>
+          <div key={unit.label} className={`rounded-xl px-2 py-2 text-center ${light ? 'bg-green-tint' : 'bg-white/10'}`}>
+            <span
+              className={`block text-2xl font-bold tabular-nums ${light ? 'text-brand-green' : 'text-brand-yellow'}`}
+            >
+              {unit.value}
+            </span>
+            <span className={`block text-[11px] ${light ? 'text-muted-ink' : 'text-warm-white/70'}`}>{unit.label}</span>
           </div>
         ))}
       </div>
