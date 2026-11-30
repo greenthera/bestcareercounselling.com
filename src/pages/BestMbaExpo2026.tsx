@@ -231,7 +231,7 @@ export default function BestMbaExpo2026() {
 
       {/* Hero */}
       <section className="px-4 pb-4 pt-6 md:px-8 md:pt-8">
-        <div className="relative mx-auto max-w-7xl animate-reveal-in overflow-hidden rounded-[2rem] bg-brand-green text-warm-white motion-reduce:animate-none isolate transform-gpu">
+        <div className="relative mx-auto max-w-7xl animate-reveal-in overflow-hidden rounded-[2rem] bg-brand-green text-warm-white motion-reduce:animate-none">
           <div className="absolute inset-0" aria-hidden="true">
             <PlaceholderVisual
               label=""
@@ -244,10 +244,6 @@ export default function BestMbaExpo2026() {
           </div>
           <div
             className="absolute inset-0 bg-gradient-to-r from-brand-green via-brand-green/95 to-brand-green/70"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-yellow/20 blur-3xl"
             aria-hidden="true"
           />
 
@@ -402,7 +398,7 @@ export default function BestMbaExpo2026() {
       <section className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-8">
         <div className="grid gap-6 lg:grid-cols-5">
           <Reveal className="lg:col-span-2">
-            <div className="flex h-full flex-col overflow-hidden rounded-[2rem] bg-soft-cream isolate transform-gpu">
+            <div className="flex h-full flex-col overflow-hidden rounded-[2rem] bg-soft-cream">
               <div className="p-7 sm:p-9">
                 <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand-green">
                   <span className="h-px w-6 bg-brand-green" aria-hidden="true" />
@@ -559,11 +555,7 @@ export default function BestMbaExpo2026() {
 
         <div className="mt-10 grid gap-5 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
           <Reveal className="lg:col-start-1 lg:row-start-1">
-            <div className="relative overflow-hidden rounded-[2rem] bg-brand-green p-7 text-warm-white sm:p-9 isolate transform-gpu">
-              <div
-                className="absolute -bottom-20 -right-20 h-56 w-56 rounded-full bg-brand-yellow/20 blur-3xl"
-                aria-hidden="true"
-              />
+            <div className="relative overflow-hidden rounded-[2rem] bg-brand-green p-7 text-warm-white sm:p-9">
               <div className="relative flex items-start justify-between gap-6">
                 <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-yellow text-ink">
                   <GraduationCap className="h-7 w-7" aria-hidden="true" />
@@ -711,15 +703,7 @@ export default function BestMbaExpo2026() {
 
       {/* Closing CTA */}
       <section className="px-4 py-6 md:px-8 md:py-8">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-green px-6 py-14 text-center text-warm-white md:px-10 md:py-16 isolate transform-gpu">
-          <div
-            className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-brand-yellow/15 blur-3xl"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-brand-yellow/10 blur-3xl"
-            aria-hidden="true"
-          />
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-green px-6 py-14 text-center text-warm-white md:px-10 md:py-16">
           <Reveal className="relative mx-auto max-w-4xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-yellow">Get in touch</p>
             <h2 className="mt-3 text-3xl font-bold leading-tight md:text-[44px]">
@@ -801,11 +785,7 @@ export default function BestMbaExpo2026() {
       </section>
       {/* Registration */}
       <section id="register" className="scroll-mt-24 px-4 py-6 md:px-8 md:py-8">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-green px-6 py-12 text-warm-white md:px-10 md:py-16 isolate transform-gpu">
-          <div
-            className="absolute -right-20 top-10 h-72 w-72 rounded-full bg-brand-yellow/15 blur-3xl"
-            aria-hidden="true"
-          />
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-green px-6 py-12 text-warm-white md:px-10 md:py-16">
           <div className="relative grid gap-10 lg:grid-cols-2 lg:items-center">
             <Reveal>
               <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand-yellow">
