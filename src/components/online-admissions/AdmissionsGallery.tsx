@@ -26,6 +26,8 @@ interface AdmissionsGalleryProps {
   description?: string
   /** Optional list of named events, shown as tags under the description. */
   pastEvents?: string[]
+  /** Overrides the section's default spacing/width classes. */
+  className?: string
 }
 
 export function AdmissionsGallery({
@@ -33,11 +35,12 @@ export function AdmissionsGallery({
   highlight = 'events',
   description = "A look back at the sessions, seminars, and gatherings we've been part of.",
   pastEvents,
+  className,
 }: AdmissionsGalleryProps = {}) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-14 md:px-8 md:py-20">
+    <section className={cn('mx-auto max-w-7xl px-4 py-14 md:px-8 md:py-20', className)}>
       <Reveal>
         <h2 className="text-center text-3xl font-bold text-ink md:text-4xl">
           {heading} <span className="text-brand-green">{highlight}</span>

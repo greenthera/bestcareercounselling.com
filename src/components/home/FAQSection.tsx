@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils'
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
 import { Reveal } from '@/components/ui/reveal'
 import type { Faq } from '@/data/faqs'
@@ -5,9 +6,11 @@ import type { Faq } from '@/data/faqs'
 interface FAQSectionProps {
   faqs: Faq[]
   heading?: string
+  /** Overrides the section's default spacing/width classes. */
+  className?: string
 }
 
-export function FAQSection({ faqs, heading = 'Frequently asked questions' }: FAQSectionProps) {
+export function FAQSection({ faqs, heading = 'Frequently asked questions', className }: FAQSectionProps) {
   const headingWords = heading.split(' ')
   const lastWord = headingWords.pop()
   const headingLead = headingWords.join(' ')
@@ -26,7 +29,7 @@ export function FAQSection({ faqs, heading = 'Frequently asked questions' }: FAQ
   }
 
   return (
-    <section className="mx-auto max-w-3xl px-4 py-10 md:px-8 md:py-14">
+    <section className={cn('mx-auto max-w-3xl px-4 py-10 md:px-8 md:py-14', className)}>
       <Reveal>
         <h2 className="text-center text-3xl font-bold text-ink md:text-4xl">
           {headingLead && `${headingLead} `}

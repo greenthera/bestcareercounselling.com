@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Best Career Counselling//Best MBA Expo 2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:best-mba-expo-2026@bestcareercounselling.com
+DTSTAMP:20261130T000000Z
+DTSTART:20261220T043000Z
+DTEND:20261220T143000Z
+SUMMARY:Best MBA Expo 2026 – Surat
+DESCRIPTION:Meet MBA and PGDM college representatives\, explore management programmes and get personalised admission guidance. Free entry with pre-registration.\nRegister: https://bestcareercounselling.com/events/best-mba-expo-2026\nEnquiries: +91 8758175187
+LOCATION:1990 By Crazy Bite\, Dumas Road\, near Kargil Chowk\, Himgiri Society\, Piplod\, Surat\, Gujarat 395007\, India
+URL:https://bestcareercounselling.com/events/best-mba-expo-2026
+ORGANIZER;CN=Best Career Counselling:mailto:careercounsellingsurat@gmail.com
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Best MBA Expo 2026 is tomorrow
+END:VALARM
+END:VEVENT
+END:VCALENDAR

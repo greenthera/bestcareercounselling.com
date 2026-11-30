@@ -12,6 +12,7 @@ import {
   Truck,
   Briefcase,
   CalendarDays,
+  CalendarPlus,
   Clock,
   Coffee,
   Compass,
@@ -24,7 +25,7 @@ import {
   ListChecks,
   MapPin,
   MessagesSquare,
-  Navigation,
+  MapPinned,
   Phone,
   Plane,
   Presentation,
@@ -45,9 +46,9 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { ORGANIZATION_ID } from '@/components/seo/ids'
 import { FAQSection } from '@/components/home/FAQSection'
 import { AdmissionsGallery } from '@/components/online-admissions/AdmissionsGallery'
-import { GoogleReviewsCarousel } from '@/components/trust/GoogleReviewsCarousel'
 import { EventRegistrationForm } from '@/components/events/EventRegistrationForm'
 import { EventCountdown } from '@/components/events/EventCountdown'
+import { OrganiserStats } from '@/components/events/OrganiserStats'
 import { pageSeo } from '@/data/seo'
 import { bestMbaExpo2026Faqs } from '@/data/faqs'
 import {
@@ -61,7 +62,7 @@ import {
   SCHEDULE,
   type ExpoInstitution,
 } from '@/data/bestMbaExpo2026'
-import { buildGoogleMapsEmbedUrl, buildGoogleMapsSearchUrl } from '@/lib/maps'
+import { buildGoogleMapsSearchUrl } from '@/lib/maps'
 import { buildWhatsAppUrl } from '@/lib/whatsapp'
 import { SITE_URL } from '@/lib/seo'
 import heroPhoto from '@/assets/career-counsellors-at-event.webp'
@@ -70,7 +71,6 @@ import introPhoto from '@/assets/career-counselling-event-conversation.webp'
 
 const seo = pageSeo.bestMbaExpo2026
 const mapsUrl = buildGoogleMapsSearchUrl(expoDetails.mapQuery)
-const mapEmbedUrl = buildGoogleMapsEmbedUrl(expoDetails.mapQuery)
 const whatsAppUrl = buildWhatsAppUrl("Hi, I'd like to know more about Best MBA Expo 2026 in Surat.")
 
 const eventSchema = {
@@ -360,7 +360,7 @@ export default function BestMbaExpo2026() {
       </section>
 
       {/* Institutions marquee */}
-      <section className="px-4 py-6 md:px-8" aria-label="Participating institutions preview">
+      <section className="px-4 pb-6 pt-2 md:px-8 md:pb-8" aria-label="Participating institutions preview">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 md:flex-row md:items-center">
           <div className="flex shrink-0 items-center justify-between gap-4 md:block">
             <p className="text-sm font-semibold text-ink">
@@ -399,7 +399,7 @@ export default function BestMbaExpo2026() {
       </section>
 
       {/* Why attend */}
-      <section className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-16">
+      <section className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-8">
         <div className="grid gap-6 lg:grid-cols-5">
           <Reveal className="lg:col-span-2">
             <div className="flex h-full flex-col overflow-hidden rounded-[2rem] bg-soft-cream">
@@ -458,7 +458,7 @@ export default function BestMbaExpo2026() {
       </section>
 
       {/* Participating institutions */}
-      <section id="institutions" className="scroll-mt-24 px-4 py-8 md:px-8">
+      <section id="institutions" className="scroll-mt-24 px-4 py-6 md:px-8 md:py-8">
         <div className="mx-auto max-w-7xl rounded-[2rem] bg-soft-cream px-6 py-14 md:px-10 md:py-16">
           <div className="grid gap-8 lg:grid-cols-3">
             <Reveal className="lg:sticky lg:top-28 lg:self-start">
@@ -549,7 +549,7 @@ export default function BestMbaExpo2026() {
       </section>
 
       {/* Courses */}
-      <section className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-16">
+      <section className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-8">
         <SectionHeading
           eyebrow="Programmes"
           lead="Explore your future in"
@@ -646,7 +646,7 @@ export default function BestMbaExpo2026() {
       </section>
 
       {/* Schedule */}
-      <section className="px-4 py-8 md:px-8">
+      <section className="px-4 py-6 md:px-8 md:py-8">
         <div className="mx-auto max-w-7xl rounded-[2rem] bg-soft-cream px-6 py-14 md:px-10 md:py-16">
           <SectionHeading
             eyebrow={`${expoDetails.dateLabel} · 10 hours`}
@@ -699,8 +699,97 @@ export default function BestMbaExpo2026() {
         </div>
       </section>
 
+      <AdmissionsGallery
+        heading="Previous events by"
+        highlight="Best Career Counselling"
+        description="Students, parents and university representatives at education events we've organised and been part of."
+        pastEvents={PAST_EVENTS}
+        className="py-6 md:py-8"
+      />
+
+      <FAQSection faqs={bestMbaExpo2026Faqs} className="py-6 md:py-8" />
+
+      {/* Closing CTA */}
+      <section className="px-4 py-6 md:px-8 md:py-8">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-green px-6 py-14 text-center text-warm-white md:px-10 md:py-16">
+          <div
+            className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-brand-yellow/15 blur-3xl"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-brand-yellow/10 blur-3xl"
+            aria-hidden="true"
+          />
+          <Reveal className="relative mx-auto max-w-4xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-yellow">Get in touch</p>
+            <h2 className="mt-3 text-3xl font-bold leading-tight md:text-[44px]">
+              <span className="block">Explore your future. Meet your college.</span>{' '}
+              <span className="block text-brand-yellow">Make your move.</span>
+            </h2>
+            <p className="mt-4 text-warm-white/60">
+              <span className="font-semibold text-warm-white">Best Career Counselling</span> – Organiser of Best MBA
+              Expo 2026, Surat.
+            </p>
+            <ul className="mx-auto mt-8 grid max-w-2xl grid-cols-1 gap-3 text-left text-sm sm:grid-cols-2">
+              {[
+                { icon: Phone, label: 'Phone / WhatsApp', value: expoDetails.phoneDisplay },
+                { icon: CalendarDays, label: 'Event date', value: expoDetails.shortDateLabel },
+                { icon: Clock, label: 'Event time', value: expoDetails.shortTimeLabel },
+                { icon: MapPin, label: 'Venue', value: `${expoDetails.venueName}, Piplod` },
+              ].map((item) => {
+                const Icon = item.icon
+                return (
+                  <li key={item.label} className="flex items-center gap-3 rounded-2xl bg-white/5 p-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-ink">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs text-warm-white/60">{item.label}</p>
+                      <p className="mt-0.5 font-semibold leading-snug">{item.value}</p>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+            <div className="mx-auto mt-3 grid max-w-2xl gap-3 sm:grid-cols-2">
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-location="expo-open-in-maps"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-brand-yellow hover:text-brand-yellow"
+              >
+                <MapPinned className="h-4 w-4" aria-hidden="true" />
+                Open in Google Maps
+              </a>
+              <a
+                href="/events/best-mba-expo-2026.ics"
+                download="best-mba-expo-2026.ics"
+                data-location="expo-add-to-calendar"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-brand-yellow hover:text-brand-yellow"
+              >
+                <CalendarPlus className="h-4 w-4" aria-hidden="true" />
+                Add to calendar
+              </a>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <RegisterLink />
+              <a
+                href={whatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-location="expo-final-whatsapp"
+                className="group inline-flex items-center gap-2 rounded-full bg-white/10 py-2.5 pl-2 pr-5 text-sm font-semibold text-warm-white transition-colors hover:bg-white/15"
+              >
+                <PillCtaEndcap tone="yellow" icon={ExternalLink} />
+                WhatsApp {expoDetails.phoneDisplay}
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
       {/* Registration */}
-      <section id="register" className="scroll-mt-24 px-4 py-8 md:px-8">
+      <section id="register" className="scroll-mt-24 px-4 py-6 md:px-8 md:py-8">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-green px-6 py-12 text-warm-white md:px-10 md:py-16">
           <div
             className="absolute -right-20 top-10 h-72 w-72 rounded-full bg-brand-yellow/15 blur-3xl"
@@ -748,138 +837,7 @@ export default function BestMbaExpo2026() {
         </div>
       </section>
 
-      {/* Venue */}
-      <section className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-16">
-        <SectionHeading
-          eyebrow="Venue"
-          lead="Visit the"
-          highlight="venue"
-          description="Join us for a day of college discovery, career guidance and management education opportunities."
-        />
-
-        <Reveal className="mt-10">
-          <div className="grid overflow-hidden rounded-[2rem] border border-neutral-border bg-white shadow-sm lg:grid-cols-[400px_1fr]">
-            <iframe
-              title="Map showing the Best MBA Expo 2026 venue in Piplod, Surat"
-              src={mapEmbedUrl}
-              className="order-2 h-[320px] w-full border-0 lg:h-full lg:min-h-[480px]"
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
-            <div className="order-1 flex flex-col justify-center p-6 sm:p-8">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-green text-warm-white">
-                <MapPin className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <p className="mt-4 text-xl font-bold text-ink">{expoDetails.venueName}</p>
-              <p className="mt-1.5 text-sm text-muted-ink">{expoDetails.fullAddress}</p>
-
-              <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-neutral-border pt-5 text-sm">
-                <div>
-                  <dt className="text-xs text-muted-ink">Date</dt>
-                  <dd className="mt-0.5 font-semibold text-ink">{expoDetails.shortDateLabel}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-muted-ink">Timings</dt>
-                  <dd className="mt-0.5 font-semibold text-ink">{expoDetails.shortTimeLabel}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-muted-ink">Entry</dt>
-                  <dd className="mt-0.5 font-semibold text-ink">Free registration</dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-muted-ink">Enquiries</dt>
-                  <dd className="mt-0.5">
-                    <a href={expoDetails.phoneHref} className="font-semibold text-brand-green hover:underline">
-                      {expoDetails.phoneDisplay}
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-
-              <a
-                href={mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-location="expo-venue-directions"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-green px-5 py-2.5 text-sm font-semibold text-warm-white transition-colors hover:bg-brand-green/90"
-              >
-                <Navigation className="h-4 w-4" aria-hidden="true" />
-                Get directions
-              </a>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      <AdmissionsGallery
-        heading="Previous events by"
-        highlight="Best Career Counselling"
-        description="Students, parents and university representatives at education events we've organised and been part of."
-        pastEvents={PAST_EVENTS}
-      />
-
-      <GoogleReviewsCarousel />
-
-      <FAQSection faqs={bestMbaExpo2026Faqs} />
-
-      {/* Closing CTA */}
-      <section className="px-4 py-8 md:px-8">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-green px-6 py-14 text-center text-warm-white md:px-10 md:py-16">
-          <div
-            className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-brand-yellow/15 blur-3xl"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-brand-yellow/10 blur-3xl"
-            aria-hidden="true"
-          />
-          <Reveal className="relative mx-auto max-w-4xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-yellow">Get in touch</p>
-            <h2 className="mt-3 text-3xl font-bold leading-tight md:text-[44px]">
-              <span className="block">Explore your future. Meet your college.</span>{' '}
-              <span className="block text-brand-yellow">Make your move.</span>
-            </h2>
-            <p className="mt-4 text-warm-white/60">
-              <span className="font-semibold text-warm-white">Best Career Counselling</span> – Organiser of Best MBA
-              Expo 2026, Surat.
-            </p>
-            <ul className="mx-auto mt-8 grid max-w-2xl grid-cols-1 gap-3 text-left text-sm sm:grid-cols-2">
-              {[
-                { icon: Phone, label: 'Phone / WhatsApp', value: expoDetails.phoneDisplay },
-                { icon: CalendarDays, label: 'Event date', value: expoDetails.shortDateLabel },
-                { icon: Clock, label: 'Event time', value: expoDetails.shortTimeLabel },
-                { icon: MapPin, label: 'Venue', value: `${expoDetails.venueName}, Piplod` },
-              ].map((item) => {
-                const Icon = item.icon
-                return (
-                  <li key={item.label} className="flex items-center gap-3 rounded-2xl bg-white/5 p-4">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-ink">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-xs text-warm-white/60">{item.label}</p>
-                      <p className="mt-0.5 font-semibold leading-snug">{item.value}</p>
-                    </div>
-                  </li>
-                )
-              })}
-            </ul>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <RegisterLink />
-              <a
-                href={whatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-location="expo-final-whatsapp"
-                className="group inline-flex items-center gap-2 rounded-full bg-white/10 py-2.5 pl-2 pr-5 text-sm font-semibold text-warm-white transition-colors hover:bg-white/15"
-              >
-                <PillCtaEndcap tone="yellow" icon={ExternalLink} />
-                WhatsApp {expoDetails.phoneDisplay}
-              </a>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <OrganiserStats />
     </>
   )
 }
