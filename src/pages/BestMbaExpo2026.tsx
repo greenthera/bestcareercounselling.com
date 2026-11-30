@@ -757,7 +757,7 @@ export default function BestMbaExpo2026() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-location="expo-open-in-maps"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-brand-yellow hover:text-brand-yellow"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold transition-colors hover:border-brand-yellow hover:text-brand-yellow sm:h-auto sm:py-2.5"
               >
                 <MapPinned className="h-4 w-4" aria-hidden="true" />
                 Open in Google Maps
@@ -766,20 +766,21 @@ export default function BestMbaExpo2026() {
                 href="/events/best-mba-expo-2026.ics"
                 download="best-mba-expo-2026.ics"
                 data-location="expo-add-to-calendar"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-brand-yellow hover:text-brand-yellow"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold transition-colors hover:border-brand-yellow hover:text-brand-yellow sm:h-auto sm:py-2.5"
               >
                 <CalendarPlus className="h-4 w-4" aria-hidden="true" />
                 Add to calendar
               </a>
             </div>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <RegisterLink />
+            {/* Full-width, equal buttons on phones; natural-width centred row from sm up. */}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
+              <RegisterLink className="h-12 w-full justify-center sm:h-auto sm:w-auto" />
               <a
                 href={whatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-location="expo-final-whatsapp"
-                className="group inline-flex items-center gap-2 rounded-full bg-white/10 py-2.5 pl-2 pr-5 text-sm font-semibold text-warm-white transition-colors hover:bg-white/15"
+                className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white/10 pl-2 pr-5 text-sm font-semibold text-warm-white transition-colors hover:bg-white/15 sm:h-auto sm:w-auto sm:py-2.5"
               >
                 <PillCtaEndcap tone="yellow" icon={ExternalLink} />
                 WhatsApp {expoDetails.phoneDisplay}
