@@ -1,6 +1,15 @@
 import {
   Award,
   BadgePercent,
+  BarChart3,
+  Building2,
+  Cpu,
+  HeartPulse,
+  Landmark,
+  Megaphone,
+  MonitorSmartphone,
+  Rocket,
+  Truck,
   Briefcase,
   CalendarDays,
   Clock,
@@ -112,6 +121,21 @@ const HERO_FACTS = [
 
 // One icon per WHY_ATTEND reason, in the same order.
 const WHY_ATTEND_ICONS: LucideIcon[] = [Users, GraduationCap, Scale, ListChecks, Compass, UserCheck, BadgePercent]
+
+// One icon per MBA_SPECIALISATIONS entry, in the same order.
+const SPECIALISATION_ICONS: LucideIcon[] = [
+  Building2,
+  Megaphone,
+  Landmark,
+  Users,
+  BarChart3,
+  Globe2,
+  Truck,
+  MonitorSmartphone,
+  Rocket,
+  HeartPulse,
+  Cpu,
+]
 
 // One icon per OTHER_PROGRAMMES entry, in the same order.
 const OTHER_PROGRAMME_ICONS: LucideIcon[] = [Briefcase, Globe2, Award, Plane]
@@ -512,54 +536,88 @@ export default function BestMbaExpo2026() {
           description="Find the programme that matches your ambitions, across different specialisations and career pathways."
         />
 
-        <Reveal className="mt-10">
-          <div className="relative overflow-hidden rounded-[2rem] bg-brand-green p-7 text-warm-white sm:p-10">
-            <div
-              className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-brand-yellow/15 blur-3xl"
-              aria-hidden="true"
-            />
-            <div className="relative grid gap-8 lg:grid-cols-[1fr_2fr] lg:items-center">
-              <div>
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-yellow text-ink">
+        <div className="mt-10 grid gap-5 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
+          <Reveal className="lg:col-start-1 lg:row-start-1">
+            <div className="relative overflow-hidden rounded-[2rem] bg-brand-green p-7 text-warm-white sm:p-9">
+              <div
+                className="absolute -bottom-20 -right-20 h-56 w-56 rounded-full bg-brand-yellow/20 blur-3xl"
+                aria-hidden="true"
+              />
+              <div className="relative flex items-start justify-between gap-6">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-yellow text-ink">
                   <GraduationCap className="h-7 w-7" aria-hidden="true" />
                 </span>
-                <h3 className="mt-5 text-2xl font-bold md:text-3xl">MBA &amp; PGDM</h3>
-                <p className="mt-2 text-warm-white/60">
-                  {MBA_SPECIALISATIONS.length} specialisations to explore with participating institutions.
+                <p className="text-right">
+                  <span className="block text-5xl font-bold leading-none text-brand-yellow">
+                    {MBA_SPECIALISATIONS.length}
+                  </span>
+                  <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.15em] text-warm-white/70">
+                    Specialisations
+                  </span>
                 </p>
               </div>
-              <ul className="flex flex-wrap gap-2.5">
-                {MBA_SPECIALISATIONS.map((item) => (
-                  <li
-                    key={item}
-                    className="cursor-default rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium transition-colors duration-300 hover:border-brand-yellow hover:bg-brand-yellow hover:text-ink"
-                  >
-                    {item}
-                  </li>
-                ))}
+              <h3 className="relative mt-6 text-3xl font-bold">MBA &amp; PGDM</h3>
+              <p className="relative mt-3 text-warm-white/70">
+                Compare specialisations side by side and ask representatives about eligibility, fees and placements.
+              </p>
+              <a
+                href="#register"
+                data-location="expo-programmes-register"
+                className="group relative mt-6 inline-flex items-center gap-2 rounded-full bg-brand-yellow py-2.5 pl-5 pr-2 text-sm font-semibold text-ink transition-colors hover:bg-brand-yellow/90"
+              >
+                Not sure which fits? Get guidance
+                <PillCtaEndcap tone="dark" className="transition-transform duration-300 group-hover:translate-x-0.5" />
+              </a>
+            </div>
+          </Reveal>
+
+          {/* Specialisations: right column on desktop, second on mobile */}
+          <Reveal className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <div className="h-full rounded-[2rem] border border-neutral-border bg-white p-6 shadow-sm sm:p-8">
+              <h3 className="text-xl font-bold text-ink">
+                MBA &amp; PGDM <span className="text-brand-green">specialisations</span>
+              </h3>
+              <ul className="mt-5 grid gap-x-4 sm:grid-cols-2 lg:grid-cols-1">
+                {MBA_SPECIALISATIONS.map((item, index) => {
+                  const Icon = SPECIALISATION_ICONS[index] ?? GraduationCap
+                  return (
+                    <li
+                      key={item}
+                      className="flex items-center gap-3 border-b border-neutral-border py-3 last:border-b-0"
+                    >
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-green-tint text-brand-green">
+                        <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                      </span>
+                      <p className="flex-1 font-semibold text-ink">{item}</p>
+                    </li>
+                  )
+                })}
               </ul>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
 
-        <Reveal className="mt-10 text-center">
-          <h3 className="text-xl font-semibold text-ink">Other management opportunities</h3>
-        </Reveal>
-        <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {OTHER_PROGRAMMES.map((item, index) => {
-            const Icon = OTHER_PROGRAMME_ICONS[index] ?? Briefcase
-            return (
-              <Reveal key={item} delay={index * 80} as="li">
-                <div className="group flex h-full items-center gap-4 rounded-[1.6rem] border border-neutral-border bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-yellow/25 text-ink transition-colors duration-300 group-hover:bg-brand-yellow">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <p className="font-semibold leading-snug text-ink">{item}</p>
-                </div>
-              </Reveal>
-            )
-          })}
-        </ul>
+          <Reveal className="lg:col-start-1 lg:row-start-2">
+            <div className="flex h-full flex-col justify-center rounded-[2rem] bg-soft-cream p-6 sm:p-8">
+              <h3 className="text-xl font-bold text-ink">
+                Other management <span className="text-brand-green">opportunities</span>
+              </h3>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {OTHER_PROGRAMMES.map((item, index) => {
+                  const Icon = OTHER_PROGRAMME_ICONS[index] ?? Briefcase
+                  return (
+                    <li key={item} className="flex items-center gap-3 rounded-[1.25rem] bg-white p-4 shadow-sm">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-ink">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <p className="text-sm font-semibold leading-snug text-ink">{item}</p>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
+
         <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-muted-ink">
           Meet institutional representatives to understand their actual programme offerings, eligibility, fees,
           scholarships and admission processes.
@@ -679,15 +737,15 @@ export default function BestMbaExpo2026() {
         />
 
         <Reveal className="mt-10">
-          <div className="relative flex flex-col overflow-hidden rounded-[2rem] border border-neutral-border bg-white shadow-sm lg:block">
+          <div className="grid overflow-hidden rounded-[2rem] border border-neutral-border bg-white shadow-sm lg:grid-cols-[400px_1fr]">
             <iframe
               title="Map showing the Best MBA Expo 2026 venue in Piplod, Surat"
               src={mapEmbedUrl}
-              className="order-2 h-[320px] w-full border-0 lg:h-[480px]"
+              className="order-2 h-[320px] w-full border-0 lg:h-full lg:min-h-[480px]"
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
             />
-            <div className="order-1 p-6 sm:p-8 lg:absolute lg:left-6 lg:top-6 lg:w-[400px] lg:rounded-[1.6rem] lg:bg-white lg:shadow-2xl">
+            <div className="order-1 flex flex-col justify-center p-6 sm:p-8">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-green text-warm-white">
                 <MapPin className="h-6 w-6" aria-hidden="true" />
               </span>
@@ -754,16 +812,17 @@ export default function BestMbaExpo2026() {
             className="absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-brand-yellow/10 blur-3xl"
             aria-hidden="true"
           />
-          <Reveal className="relative mx-auto max-w-2xl">
+          <Reveal className="relative mx-auto max-w-4xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-yellow">Get in touch</p>
-            <h2 className="mt-3 text-3xl font-bold md:text-5xl">
-              Explore your future. Meet your college. <span className="text-brand-yellow">Make your move.</span>
+            <h2 className="mt-3 text-3xl font-bold leading-tight md:text-[44px]">
+              <span className="block">Explore your future. Meet your college.</span>{' '}
+              <span className="block text-brand-yellow">Make your move.</span>
             </h2>
             <p className="mt-4 text-warm-white/60">
               <span className="font-semibold text-warm-white">Best Career Counselling</span> – Organiser of Best MBA
               Expo 2026, Surat.
             </p>
-            <dl className="mx-auto mt-8 grid max-w-2xl grid-cols-2 gap-3 text-left text-sm lg:grid-cols-4">
+            <ul className="mx-auto mt-8 grid max-w-2xl grid-cols-1 gap-3 text-left text-sm sm:grid-cols-2">
               {[
                 { icon: Phone, label: 'Phone / WhatsApp', value: expoDetails.phoneDisplay },
                 { icon: CalendarDays, label: 'Event date', value: expoDetails.shortDateLabel },
@@ -772,16 +831,18 @@ export default function BestMbaExpo2026() {
               ].map((item) => {
                 const Icon = item.icon
                 return (
-                  <div key={item.label} className="rounded-2xl bg-white/5 p-4">
-                    <dt className="text-xs text-warm-white/60">
-                      <Icon className="mb-2 h-4 w-4 text-brand-yellow" aria-hidden="true" />
-                      {item.label}
-                    </dt>
-                    <dd className="mt-0.5 font-semibold">{item.value}</dd>
-                  </div>
+                  <li key={item.label} className="flex items-center gap-3 rounded-2xl bg-white/5 p-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-ink">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs text-warm-white/60">{item.label}</p>
+                      <p className="mt-0.5 font-semibold leading-snug">{item.value}</p>
+                    </div>
+                  </li>
                 )
               })}
-            </dl>
+            </ul>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <RegisterLink />
               <a
