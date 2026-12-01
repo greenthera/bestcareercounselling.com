@@ -70,6 +70,9 @@ import heroPhoto960 from '@/assets/career-counsellors-at-event-960.webp'
 import introPhoto from '@/assets/career-counselling-event-conversation.webp'
 
 const seo = pageSeo.bestMbaExpo2026
+const OG_IMAGE = `${SITE_URL}/og/best-mba-expo-2026.png`
+const OG_IMAGE_ALT =
+  'Best MBA Expo 2026, Surat: free entry, 20 December 2026, 10 AM to 8 PM at 1990 By Crazy Bite, Piplod. Presented by Best Career Counselling.'
 const mapsUrl = buildGoogleMapsSearchUrl(expoDetails.mapQuery)
 const whatsAppUrl = buildWhatsAppUrl("Hi, I'd like to know more about Best MBA Expo 2026 in Surat.")
 
@@ -84,7 +87,7 @@ const eventSchema = {
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   isAccessibleForFree: true,
   url: `${SITE_URL}${seo.path}`,
-  image: `${SITE_URL}/og-image.png`,
+  image: OG_IMAGE,
   location: {
     '@type': 'Place',
     name: expoDetails.venueName,
@@ -225,7 +228,7 @@ function SectionHeading({
 export default function BestMbaExpo2026() {
   return (
     <>
-      <PageSeo {...seo} />
+      <PageSeo {...seo} image={OG_IMAGE} imageAlt={OG_IMAGE_ALT} />
       <JsonLd data={eventSchema} />
       <Breadcrumbs items={[{ label: 'Best MBA Expo 2026', path: seo.path }]} />
 
