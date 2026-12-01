@@ -5,7 +5,8 @@ import { SITE_URL } from '@/lib/seo'
 
 export interface BreadcrumbItem {
   label: string
-  path: string
+  /** Omit for a text-only level that has no page of its own (e.g. "Events"). */
+  path?: string
 }
 
 interface BreadcrumbsProps {
@@ -24,15 +25,18 @@ interface BreadcrumbsProps {
 export function Breadcrumbs({ items, maxWidthClassName = 'max-w-7xl', innerPadding = false, align = 'center' }: BreadcrumbsProps) {
   const trail: BreadcrumbItem[] = [{ label: 'Home', path: '/' }, ...items]
 
+  // Text-only levels are left out of the structured data: Google requires a URL on every
+  // item except the last, so a level with no page would make the whole trail invalid.
+  const linkedTrail = trail.filter((item, index) => item.path || index === trail.length - 1)
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: trail.map((item, index) => ({
+    itemListElement: linkedTrail.map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name: item.label,
       // Google's own examples omit the URL on the last (current-page) item.
-      ...(index < trail.length - 1 ? { item: `${SITE_URL}${item.path}` } : {}),
+      ...(index < linkedTrail.length - 1 ? { item: `${SITE_URL}${item.path}` } : {}),
     })),
   }
 
@@ -44,12 +48,14 @@ export function Breadcrumbs({ items, maxWidthClassName = 'max-w-7xl', innerPaddi
         {trail.map((item, index) => {
           const isLast = index === trail.length - 1
           return (
-            <li key={item.path} className="flex min-w-0 max-w-full items-center gap-2">
+            <li key={item.path ?? item.label} className="flex min-w-0 max-w-full items-center gap-2">
               {index > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-ink/50" aria-hidden="true" />}
               {isLast ? (
                 <span aria-current="page" className="min-w-0 rounded-lg bg-green-tint px-2.5 py-1.5 font-medium text-brand-green [overflow-wrap:anywhere]">
                   {item.label}
                 </span>
+              ) : !item.path ? (
+                <span className="min-w-0 py-1 [overflow-wrap:anywhere]">{item.label}</span>
               ) : (
                 <Link to={item.path} className="inline-flex min-h-9 min-w-0 items-center gap-1.5 rounded-md py-1 transition-colors hover:text-brand-green hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 [overflow-wrap:anywhere]">
                   {index === 0 && <House className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}

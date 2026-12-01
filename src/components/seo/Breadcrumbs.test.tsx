@@ -72,4 +72,17 @@ describe('Breadcrumbs', () => {
       { '@type': 'ListItem', position: 3, name: 'Online University Admissions' },
     ])
   })
+
+  it('shows a text-only level without a link and leaves it out of the structured data', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <Breadcrumbs items={[{ label: 'Events' }, { label: 'Best MBA Expo 2026', path: '/events/best-mba-expo-2026' }]} />
+      </MemoryRouter>,
+    )
+    expect(screen.getByText('Events').tagName).toBe('SPAN')
+    expect(screen.queryByRole('link', { name: 'Events' })).not.toBeInTheDocument()
+
+    const data = JSON.parse(container.querySelector('script[type="application/ld+json"]')?.textContent ?? '{}')
+    expect(data.itemListElement.map((item: { name: string }) => item.name)).toEqual(['Home', 'Best MBA Expo 2026'])
+  })
 })

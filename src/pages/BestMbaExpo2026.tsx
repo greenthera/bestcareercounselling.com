@@ -230,7 +230,7 @@ export default function BestMbaExpo2026() {
     <>
       <PageSeo {...seo} image={OG_IMAGE} imageAlt={OG_IMAGE_ALT} />
       <JsonLd data={eventSchema} />
-      <Breadcrumbs items={[{ label: 'Best MBA Expo 2026', path: seo.path }]} />
+      <Breadcrumbs items={[{ label: 'Events' }, { label: 'Best MBA Expo 2026', path: seo.path }]} />
 
       {/* Hero */}
       <section className="px-4 pb-4 pt-6 md:px-8 md:pt-8">
