@@ -75,12 +75,12 @@ export function Footer() {
 
               <div className="flex items-start gap-2">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-warm-white/75" aria-hidden="true" />
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   {contactEmails.map((email) => (
                     <a
                       key={email}
                       href={`mailto:${email}`}
-                      className="block break-words py-1 text-sm text-warm-white/75 transition-colors hover:text-brand-yellow"
+                      className="block break-words text-sm leading-5 text-warm-white/75 transition-colors hover:text-brand-yellow"
                     >
                       {email}
                     </a>
