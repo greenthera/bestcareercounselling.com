@@ -51,6 +51,32 @@ export const PAST_EVENTS = [
   'Career Conclave 2023 – Career Trends: Blurring Knowledge Borders',
 ]
 
+// Expo videos for the carousel, played in order and looped. YouTube video IDs (the part
+// after /shorts/, youtu.be/ or ?v= in a YouTube link). One placeholder Short in every
+// slot for now; swap in the real expo videos once they're uploaded to YouTube.
+export const EXPO_VIDEOS = [
+  {
+    id: 'VSl_BeToGns',
+    title: 'Best MBA Expo 2026 – Surat',
+    description: 'Meet 20+ MBA and PGDM colleges under one roof on 20 December 2026. Free entry with pre-registration.',
+  },
+  {
+    id: 'VSl_BeToGns',
+    title: 'Why students attend',
+    description: 'Compare colleges, specialisations and fees, and talk directly to admission representatives.',
+  },
+  {
+    id: 'VSl_BeToGns',
+    title: 'For parents',
+    description: 'Understand admission processes, placements and costs before your child chooses a management programme.',
+  },
+  {
+    id: 'VSl_BeToGns',
+    title: 'Previous education events',
+    description: 'Moments from education fairs and admission sessions organised by Best Career Counselling.',
+  },
+]
+
 export const WHY_ATTEND = [
   'Meet representatives from participating colleges.',
   'Explore MBA, PGDM and management programmes.',

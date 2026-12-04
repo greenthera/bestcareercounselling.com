@@ -49,11 +49,13 @@ import { AdmissionsGallery } from '@/components/online-admissions/AdmissionsGall
 import { EventRegistrationForm } from '@/components/events/EventRegistrationForm'
 import { EventCountdown } from '@/components/events/EventCountdown'
 import { OrganiserStats } from '@/components/events/OrganiserStats'
+import { VideoCarousel } from '@/components/events/VideoCarousel'
 import { pageSeo } from '@/data/seo'
 import { bestMbaExpo2026Faqs } from '@/data/faqs'
 import {
   expoDetails,
   WHY_ATTEND,
+  EXPO_VIDEOS,
   PAST_EVENTS,
   INSTITUTIONS,
   INSTITUTION_REGIONS,
@@ -395,6 +397,17 @@ export default function BestMbaExpo2026() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Expo videos */}
+      <section className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-8">
+        <SectionHeading
+          eyebrow="Watch"
+          lead="See the expo in"
+          highlight="action"
+          description="Highlights from Best MBA Expo and previous education events by Best Career Counselling."
+        />
+        <VideoCarousel videos={EXPO_VIDEOS} className="mt-8" />
       </section>
 
       {/* Why attend */}
