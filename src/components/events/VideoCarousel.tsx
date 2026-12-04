@@ -48,6 +48,14 @@ const YT_PLAYING = 1
 
 let apiPromise: Promise<YTNamespace> | null = null
 
+// Whether the visitor has tapped, clicked or typed on the page yet (browsers only allow
+// video with sound after that). Older browsers without the API are treated as "not yet".
+function hasUserInteracted(): boolean {
+  return Boolean(
+    (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive,
+  )
+}
+
 // Loads YouTube's IFrame API script once per page, however many carousels ask for it.
 function loadYouTubeApi(): Promise<YTNamespace> {
   if (window.YT?.Player) return Promise.resolve(window.YT)
@@ -93,6 +101,8 @@ export function VideoCarousel({ videos, className }: VideoCarouselProps) {
   const playerRef = useRef<YTPlayer | null>(null)
   const visibleRef = useRef(false)
   const skipTimer = useRef<number | undefined>(undefined)
+  // True once the visitor presses Mute themselves; sound is never turned back on for them.
+  const userMutedRef = useRef(false)
   const indexRef = useRef(0)
   const count = videos.length
 
@@ -108,22 +118,42 @@ export function VideoCarousel({ videos, className }: VideoCarouselProps) {
     goRef.current = go
   })
 
-  // Create the player the first time the carousel scrolls near the viewport; pause it
-  // whenever it's off screen and resume when it comes back.
+  // Sound and playback follow the section: playing with sound while it's on screen (within
+  // browser autoplay rules), muted and paused once the visitor scrolls past it.
+  function syncPlayback() {
+    const player = playerRef.current
+    if (!player) return
+    if (visibleRef.current) {
+      // Browsers only allow sound after the visitor has tapped, clicked or typed on the page;
+      // until then the video plays muted, and the gesture listener below turns sound on.
+      if (!userMutedRef.current && hasUserInteracted()) {
+        player.unMute()
+        setMuted(false)
+      } else {
+        player.mute()
+        setMuted(true)
+      }
+      player.playVideo()
+    } else {
+      player.mute()
+      setMuted(true)
+      player.pauseVideo()
+    }
+  }
+  const syncRef = useRef(syncPlayback)
+  useEffect(() => {
+    syncRef.current = syncPlayback
+  })
+
+  // Load the player a little before the section scrolls into view, so it's ready in time.
   useEffect(() => {
     const node = sectionRef.current
     if (!node || typeof IntersectionObserver === 'undefined') return
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        visibleRef.current = entry.isIntersecting
-        const player = playerRef.current
-        if (player) {
-          if (entry.isIntersecting) player.playVideo()
-          else player.pauseVideo()
-          return
-        }
         if (!entry.isIntersecting || !mountRef.current) return
+        observer.disconnect()
 
         loadYouTubeApi().then((YT) => {
           if (playerRef.current || !mountRef.current) return
@@ -137,7 +167,7 @@ export function VideoCarousel({ videos, className }: VideoCarouselProps) {
             width: '100%',
             height: '100%',
             playerVars: {
-              autoplay: 1,
+              autoplay: 0,
               mute: 1,
               playsinline: 1,
               rel: 0,
@@ -145,10 +175,7 @@ export function VideoCarousel({ videos, className }: VideoCarouselProps) {
               controls: 1,
             },
             events: {
-              onReady: ({ target: player }) => {
-                player.mute()
-                if (visibleRef.current) player.playVideo()
-              },
+              onReady: () => syncRef.current(),
               onStateChange: ({ data }) => {
                 if (data === YT_PLAYING) setPlaying(true)
                 // Finished: move on; after the last video, loop back to the first.
@@ -163,12 +190,27 @@ export function VideoCarousel({ videos, className }: VideoCarouselProps) {
           })
         })
       },
-      { rootMargin: '200px 0px', threshold: 0.25 },
+      { rootMargin: '300px 0px' },
     )
     observer.observe(node)
     return () => observer.disconnect()
     // videos is static for the page; the player reads the current index through indexRef.
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Track whether the section is actually on screen (a good part of it in view).
+  useEffect(() => {
+    const node = sectionRef.current
+    if (!node || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visibleRef.current = entry.isIntersecting
+        syncRef.current()
+      },
+      { threshold: 0.35 },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
@@ -193,11 +235,27 @@ export function VideoCarousel({ videos, className }: VideoCarouselProps) {
     }
   }, [])
 
+  // Browsers allow sound after the visitor's first tap, click or key press. If that happens
+  // while the section is on screen, turn the sound on (unless they chose Mute). If it
+  // happens elsewhere on the page, the sound comes on when they reach the section instead.
+  useEffect(() => {
+    const events = ['pointerdown', 'keydown', 'touchstart'] as const
+    function enableSound() {
+      const player = playerRef.current
+      if (!player || !visibleRef.current || userMutedRef.current) return
+      player.unMute()
+      setMuted(false)
+    }
+    events.forEach((name) => window.addEventListener(name, enableSound, { passive: true }))
+    return () => events.forEach((name) => window.removeEventListener(name, enableSound))
+  }, [])
+
   function toggleSound() {
     const player = playerRef.current
     if (!player) return
     if (muted) player.unMute()
     else player.mute()
+    userMutedRef.current = !muted
     setMuted(!muted)
   }
 
