@@ -15,7 +15,7 @@ describe('BestMbaExpo2026 page', () => {
     expect(screen.getByRole('heading', { name: /participating institutions/i })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /brookstone institute of global studies/i })).toHaveAttribute(
       'href',
-      'https://www.brookstone.ae',
+      'https://www.brookstone.ae/?utm_source=bestcareercounselling.com&utm_medium=referral&utm_campaign=best-mba-expo-2026',
     )
     expect(screen.queryByText(/mega mba conclave/i)).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /event schedule/i })).toBeInTheDocument()

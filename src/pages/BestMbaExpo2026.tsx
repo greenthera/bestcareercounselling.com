@@ -74,6 +74,16 @@ import introPhoto from '@/assets/career-counselling-event-conversation.webp'
 
 const seo = pageSeo.bestMbaExpo2026
 const OG_IMAGE = `${SITE_URL}/og/best-mba-expo-2026.png`
+// Tags links to participating colleges' websites so each college can see, in its own
+// analytics, that the visit came from this expo page. Existing query parameters are kept.
+function withReferralUtm(url: string) {
+  const tagged = new URL(url)
+  tagged.searchParams.set('utm_source', 'bestcareercounselling.com')
+  tagged.searchParams.set('utm_medium', 'referral')
+  tagged.searchParams.set('utm_campaign', 'best-mba-expo-2026')
+  return tagged.toString()
+}
+
 // What the Share buttons send to the device's share sheet (WhatsApp, Messages, Mail, ...).
 const SHARE_DATA = {
   title: 'Best MBA Expo 2026 – Surat',
@@ -548,7 +558,7 @@ export default function BestMbaExpo2026() {
                           <div className="min-w-0">
                             {institution.url ? (
                               <a
-                                href={institution.url}
+                                href={withReferralUtm(institution.url)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 data-location="expo-institution-link"
