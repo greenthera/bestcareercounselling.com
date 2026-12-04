@@ -21,10 +21,9 @@ describe('BestMbaExpo2026 page', () => {
     expect(screen.getByRole('heading', { name: /event schedule/i })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /register now/i })).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: /register for free/i })[0]).toHaveAttribute('href', '#register')
-    expect(screen.getByRole('link', { name: /add to calendar/i })).toHaveAttribute(
-      'href',
-      '/events/best-mba-expo-2026.ics',
-    )
+    const calendarLinks = screen.getAllByRole('link', { name: /add to calendar/i })
+    expect(calendarLinks).toHaveLength(2)
+    calendarLinks.forEach((link) => expect(link).toHaveAttribute('href', '/events/best-mba-expo-2026.ics'))
     expect(screen.getByRole('link', { name: /open in google maps/i })).toHaveAttribute(
       'href',
       expect.stringContaining('google.com/maps'),

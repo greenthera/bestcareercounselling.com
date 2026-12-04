@@ -190,11 +190,11 @@ function InstitutionLogo({ institution, size = 'md' }: { institution: ExpoInstit
   )
 }
 
-function RegisterLink({ className = '' }: { className?: string }) {
+function RegisterLink({ className = '', location = 'expo-register' }: { className?: string; location?: string }) {
   return (
     <a
       href="#register"
-      data-location="expo-register"
+      data-location={location}
       className={`group inline-flex items-center gap-2 rounded-full bg-brand-yellow py-2.5 pl-6 pr-2 text-sm font-semibold text-ink transition-all duration-300 hover:bg-brand-yellow/90 hover:shadow-[0_10px_30px_-8px_rgba(255,204,1,0.5)] ${className}`}
     >
       Register for Free
@@ -310,7 +310,15 @@ export default function BestMbaExpo2026() {
               </ul>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <RegisterLink />
+                <a
+                  href="/events/best-mba-expo-2026.ics"
+                  download="best-mba-expo-2026.ics"
+                  data-location="expo-hero-add-to-calendar"
+                  className="inline-flex items-center gap-2 rounded-full border border-brand-yellow px-5 py-2.5 text-sm font-semibold text-brand-yellow transition-colors hover:bg-brand-yellow hover:text-ink"
+                >
+                  <CalendarPlus className="h-4 w-4" aria-hidden="true" />
+                  Add to calendar
+                </a>
                 <a
                   href={expoDetails.phoneHref}
                   data-location="expo-hero-call"
@@ -365,6 +373,7 @@ export default function BestMbaExpo2026() {
                     <Gift className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" aria-hidden="true" />
                     Special benefits for the first 50 eligible pre-registered students
                   </p>
+                  <RegisterLink className="h-12 w-full justify-center" location="expo-hero-ticket-register" />
                 </div>
               </div>
             </div>
