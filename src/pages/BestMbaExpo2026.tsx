@@ -55,6 +55,7 @@ import { pageSeo } from '@/data/seo'
 import { bestMbaExpo2026Faqs } from '@/data/faqs'
 import {
   expoDetails,
+  EXPO_SHARE,
   WHY_ATTEND,
   EXPO_VIDEOS,
   PAST_EVENTS,
@@ -84,12 +85,6 @@ function withReferralUtm(url: string) {
   return tagged.toString()
 }
 
-// What the Share buttons send to the device's share sheet (WhatsApp, Messages, Mail, ...).
-const SHARE_DATA = {
-  title: 'Best MBA Expo 2026 – Surat',
-  text: 'Meet 20+ MBA colleges at Best MBA Expo 2026, Surat. Sunday, 20 December, 10 AM – 8 PM. Free entry with pre-registration. Hosted by Best Career Counselling.',
-  url: `${SITE_URL}${seo.path}`,
-}
 const OG_IMAGE_ALT =
   'Best MBA Expo 2026, Surat: free entry, 20 December 2026, 10 AM to 8 PM at 1990 By Crazy Bite, Piplod. Presented by Best Career Counselling.'
 const mapsUrl = buildGoogleMapsSearchUrl(expoDetails.mapQuery)
@@ -338,7 +333,7 @@ export default function BestMbaExpo2026() {
                   {expoDetails.phoneDisplay}
                 </a>
                 <ShareButton
-                  {...SHARE_DATA}
+                  {...EXPO_SHARE}
                   location="expo-hero-share"
                   className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-brand-yellow hover:text-brand-yellow"
                 />
@@ -813,7 +808,7 @@ export default function BestMbaExpo2026() {
                 Add to calendar
               </a>
               <ShareButton
-                {...SHARE_DATA}
+                {...EXPO_SHARE}
                 location="expo-contact-share"
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold transition-colors hover:border-brand-yellow hover:text-brand-yellow sm:h-auto sm:py-2.5"
               />

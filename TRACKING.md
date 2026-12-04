@@ -83,9 +83,12 @@ above).
 
 Redirects to WhatsApp with a tagged `Ref:` code on submit: `hero`, `footer`,
 `contact-page`, `what-we-do-{service-id}`, `assessment`, `parent-career-clarity-callback`.
+`best-mba-expo-2026` also opens WhatsApp on submit, but its message lists the form's
+details (name, mobile, email, qualification, course, etc.) **without** a Ref code, so its
+chats are matched to Sheet rows by name/phone rather than Ref.
 Saves the lead and continues to its own result screen instead (no redirect):
 `online-admissions`, `school-student-career-assessment`,
-`parent-career-clarity-assessment`, `best-mba-expo-2026` (its success screen offers an optional "Confirm on WhatsApp" link tagged with the Ref code) — the first three still have their own, separate
+`parent-career-clarity-assessment` — these three still have their own, separate
 WhatsApp links further down the page, untagged with a Ref code (see "Follow-up" below
 if that's worth changing).
 

@@ -1,12 +1,16 @@
 import { useId, useState, type FormEvent, type ReactNode } from 'react'
-import { CalendarDays, CheckCircle2, ExternalLink, Lock, MapPin } from 'lucide-react'
+import { CalendarDays, CalendarPlus, CheckCircle2, Lock, MapPin } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { PillCtaEndcap } from '@/components/ui/pill-cta-endcap'
+import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
+import { ShareButton } from '@/components/events/ShareButton'
 import { isValidIndianPhone, buildWhatsAppUrl } from '@/lib/whatsapp'
-import { saveLead, buildLeadNotes, buildLeadRef } from '@/lib/submitLead'
-import { expoDetails } from '@/data/bestMbaExpo2026'
+import { saveLead, buildLeadNotes, openWhatsApp } from '@/lib/submitLead'
+import { expoDetails, EXPO_SHARE, EXPO_CALENDAR_FILE } from '@/data/bestMbaExpo2026'
 
 const FORM_ID = 'best-mba-expo-2026'
+
+const greenButtonClass =
+  'flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-green text-sm font-semibold text-warm-white transition-colors hover:bg-brand-green/90'
 
 const QUALIFICATION_OPTIONS = [
   'BBA',
@@ -83,7 +87,7 @@ export function EventRegistrationForm({ className }: { className?: string }) {
   const [preferredLocation, setPreferredLocation] = useState('')
   const [consent, setConsent] = useState(false)
   const [errors, setErrors] = useState<Errors>({})
-  const [leadId, setLeadId] = useState<string | null>(null)
+  const [whatsAppUrl, setWhatsAppUrl] = useState<string | null>(null)
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
@@ -96,32 +100,36 @@ export function EventRegistrationForm({ className }: { className?: string }) {
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
 
-    const id = saveLead({
+    const details = {
+      Qualification: qualification,
+      'Graduation Year': graduationYear,
+      'Interested Course': course,
+      Budget: budget,
+      'Preferred College Location': preferredLocation,
+      City: city.trim(),
+    }
+    saveLead({
       formId: FORM_ID,
       name: name.trim(),
       phone: phone.trim(),
       email: email.trim(),
-      notes: buildLeadNotes({
-        Event: 'Best MBA Expo 2026',
-        Qualification: qualification,
-        'Graduation Year': graduationYear,
-        'Interested Course': course,
-        Budget: budget,
-        'Preferred College Location': preferredLocation,
-        City: city.trim(),
-      }),
+      notes: buildLeadNotes({ Event: 'Best MBA Expo 2026', ...details }),
     })
-    setLeadId(id)
-  }
-
-  if (leadId) {
-    const whatsAppUrl = buildWhatsAppUrl(
+    // The confirmation message carries what the visitor filled in (blank fields left out).
+    const url = buildWhatsAppUrl(
       [
         "Hi, I've registered for Best MBA Expo 2026 (20 December, Surat).",
-        `Name: ${name.trim()}`,
-        `Ref: ${buildLeadRef(FORM_ID, leadId)}`,
+        '',
+        buildLeadNotes({ Name: name.trim(), Mobile: phone.trim(), Email: email.trim(), ...details }),
       ].join('\n'),
     )
+    // Opens the confirmation chat in a new tab straight away (same as the site's other forms);
+    // this page then shows what to do next.
+    openWhatsApp(url)
+    setWhatsAppUrl(url)
+  }
+
+  if (whatsAppUrl) {
 
     return (
       <div className={className} role="status">
@@ -130,8 +138,8 @@ export function EventRegistrationForm({ className }: { className?: string }) {
         </span>
         <p className="mt-4 text-lg font-bold text-ink">You're registered, {name.trim()}!</p>
         <p className="mt-1 text-sm text-muted-ink">
-          We've saved your registration for Best MBA Expo 2026. Our team will reach out with event updates and
-          admission guidance.
+          We've saved your registration for Best MBA Expo 2026 and opened WhatsApp in a new tab so you can send us
+          your confirmation. Our team will reach out with event updates and admission guidance.
         </p>
         <div className="mt-4 space-y-2 rounded-2xl bg-green-tint p-4 text-sm text-ink">
           <p className="flex items-center gap-2">
@@ -143,16 +151,32 @@ export function EventRegistrationForm({ className }: { className?: string }) {
             {expoDetails.venueName}, Piplod, Surat
           </p>
         </div>
-        <a
-          href={whatsAppUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-location="expo-registration-whatsapp"
-          className="group mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-brand-green py-2.5 pl-2 pr-5 text-sm font-semibold text-warm-white transition-colors hover:bg-brand-green/90"
-        >
-          <PillCtaEndcap tone="yellow" icon={ExternalLink} className="transition-transform duration-300 group-hover:-translate-x-0.5" />
-          Confirm on WhatsApp
-        </a>
+        <div className="mt-4 grid gap-2.5">
+          <a
+            href={EXPO_CALENDAR_FILE}
+            download="best-mba-expo-2026.ics"
+            data-location="expo-registration-add-to-calendar"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-yellow text-sm font-semibold text-ink transition-colors hover:bg-brand-yellow/90"
+          >
+            <CalendarPlus className="h-4 w-4" aria-hidden="true" />
+            Add to calendar
+          </a>
+          <ShareButton
+            {...EXPO_SHARE}
+            location="expo-registration-share"
+            className={greenButtonClass}
+          />
+          <a
+            href={whatsAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-location="expo-registration-whatsapp"
+            className={greenButtonClass}
+          >
+            <WhatsAppIcon size={16} />
+            Send Confirmation by WhatsApp
+          </a>
+        </div>
       </div>
     )
   }

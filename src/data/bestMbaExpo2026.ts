@@ -22,6 +22,7 @@ import brookstoneLogo from '@/assets/expo-logos/brookstone.webp'
 // Kept in one place so the event details in the hero, venue section, registration form
 // and Event JSON-LD can't drift apart. The FAQs live with the other FAQs in faqs.ts.
 
+import { SITE_URL } from '@/lib/seo'
 export const expoDetails = {
   name: 'Best MBA Expo 2026 – Surat',
   tagline: 'One Expo. 20+ Colleges. Endless Possibilities!',
@@ -44,6 +45,16 @@ export const expoDetails = {
 
 // Events Best Career Counselling has organised or been part of, shown under the
 // previous-events photo gallery.
+// What the Share buttons send to the device's share sheet (WhatsApp, Messages, Mail, ...).
+export const EXPO_SHARE = {
+  title: 'Best MBA Expo 2026 – Surat',
+  text: 'Meet 20+ MBA colleges at Best MBA Expo 2026, Surat. Sunday, 20 December, 10 AM – 8 PM. Free entry with pre-registration. Hosted by Best Career Counselling.',
+  url: `${SITE_URL}/events/best-mba-expo-2026`,
+}
+
+// Calendar file (.ics) for "Add to calendar"; opening it adds the event to the visitor's calendar.
+export const EXPO_CALENDAR_FILE = '/events/best-mba-expo-2026.ics'
+
 export const PAST_EVENTS = [
   'Annual Higher Education Fair 2026',
   'DISHA 2025 – University Fair, NPSI Chennai',
