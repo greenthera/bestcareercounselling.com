@@ -63,28 +63,22 @@ export const PAST_EVENTS = [
 ]
 
 // Expo videos for the carousel, played in order and looped. YouTube video IDs (the part
-// after /shorts/, youtu.be/ or ?v= in a YouTube link). One placeholder Short in every
-// slot for now; swap in the real expo videos once they're uploaded to YouTube.
+// after /shorts/, youtu.be/ or ?v= in a YouTube link), from Best Career Counselling's channel.
 export const EXPO_VIDEOS = [
   {
-    id: 'VSl_BeToGns',
-    title: 'Best MBA Expo 2026 – Surat',
-    description: 'Meet 20+ MBA and PGDM colleges under one roof on 20 December 2026. Free entry with pre-registration.',
+    id: 'eauLzmossJU',
+    title: 'Planning an MBA in 2027?',
+    description: 'Kishan Sir invites you to meet 20+ universities at Best MBA Expo, Surat.',
   },
   {
-    id: 'VSl_BeToGns',
-    title: 'Why students attend',
-    description: 'Compare colleges, specialisations and fees, and talk directly to admission representatives.',
+    id: 'z3NFP28Tdg0',
+    title: 'Looking for the right MBA college?',
+    description: 'Visit Best MBA Expo Surat 2026 on 20 December and compare your options in one place.',
   },
   {
-    id: 'VSl_BeToGns',
-    title: 'For parents',
-    description: 'Understand admission processes, placements and costs before your child chooses a management programme.',
-  },
-  {
-    id: 'VSl_BeToGns',
-    title: 'Previous education events',
-    description: 'Moments from education fairs and admission sessions organised by Best Career Counselling.',
+    id: 'lZ8as8g03Fc',
+    title: 'MBA & PGDM Admissions Expo 2026',
+    description: 'Meet colleges and explore your future in management education, in Surat.',
   },
 ]
 
