@@ -80,6 +80,11 @@ export const EXPO_VIDEOS = [
     title: 'MBA & PGDM Admissions Expo 2026',
     description: 'Meet colleges and explore your future in management education, in Surat.',
   },
+  {
+    id: 'rix8TrQ6DXQ',
+    title: 'Confused about MBA admissions?',
+    description: 'Parents and students: get your MBA admission questions answered at MBA Expo Surat 2026.',
+  },
 ]
 
 export const WHY_ATTEND = [
