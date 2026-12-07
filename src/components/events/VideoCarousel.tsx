@@ -17,7 +17,6 @@ interface YTPlayer {
   pauseVideo(): void
   mute(): void
   unMute(): void
-  getPlayerState(): number
   destroy(): void
 }
 interface YTNamespace {
@@ -104,17 +103,6 @@ export function VideoCarousel({ videos, className }: VideoCarouselProps) {
   const skipTimer = useRef<number | undefined>(undefined)
   // True once the visitor presses Mute themselves; sound is never turned back on for them.
   const userMutedRef = useRef(false)
-  // Last YouTube player state (playing, paused, ...).
-  const stateRef = useRef(-1)
-  // Sound has worked once on this device, so the video can resume with sound directly.
-  const soundConfirmedRef = useRef(false)
-  // The device refused sound without a tap on the video itself (iPhone/iPad), so stop retrying
-  // automatically; the visitor can still try again with the Sound button.
-  const soundBlockedRef = useRef(false)
-  // Turn the sound on as soon as the current video is actually playing.
-  const wantSoundRef = useRef(false)
-  const soundCheckTimer = useRef<number | undefined>(undefined)
-  const [soundHint, setSoundHint] = useState(false)
   const indexRef = useRef(0)
   const count = videos.length
 
@@ -130,62 +118,31 @@ export function VideoCarousel({ videos, className }: VideoCarouselProps) {
     goRef.current = go
   })
 
-  // Tries to turn the sound on. Videos always start muted (every device allows that, so they
-  // reliably auto-play); sound is added once playing. iPhones and iPads block sound in an embedded
-  // player unless the tap was on the video itself, and pause the video instead: if that happens,
-  // go straight back to muted so it keeps playing.
-  function tryUnmute({ fromButton = false } = {}) {
-    const player = playerRef.current
-    if (!player) return
-    if (!fromButton && (userMutedRef.current || soundBlockedRef.current)) return
-    if (stateRef.current !== YT_PLAYING) {
-      wantSoundRef.current = true
-      return
-    }
-    player.unMute()
-    setMuted(false)
-    window.clearTimeout(soundCheckTimer.current)
-    soundCheckTimer.current = window.setTimeout(() => {
-      if (playerRef.current !== player || !visibleRef.current) return
-      if (stateRef.current === YT_PLAYING) {
-        soundConfirmedRef.current = true
-        setSoundHint(false)
-        return
-      }
-      player.mute()
-      setMuted(true)
-      soundBlockedRef.current = true
-      if (fromButton) setSoundHint(true)
-      player.playVideo()
-    }, 800)
-  }
-
-  // Playback follows the section: playing while it's on screen, muted and paused once the
-  // visitor scrolls past it.
+  // Sound and playback follow the section: playing with sound while it's on screen (within
+  // browser autoplay rules), muted and paused once the visitor scrolls past it.
   function syncPlayback() {
     const player = playerRef.current
     if (!player) return
     if (visibleRef.current) {
-      if (!soundConfirmedRef.current || userMutedRef.current) {
+      // Browsers only allow sound after the visitor has tapped, clicked or typed on the page;
+      // until then the video plays muted, and the gesture listener below turns sound on.
+      if (!userMutedRef.current && hasUserInteracted()) {
+        player.unMute()
+        setMuted(false)
+      } else {
         player.mute()
         setMuted(true)
       }
       player.playVideo()
-      // Browsers only allow sound after the visitor has tapped, clicked or typed on the page.
-      if (hasUserInteracted()) tryUnmute()
     } else {
-      wantSoundRef.current = false
-      window.clearTimeout(soundCheckTimer.current)
       player.mute()
       setMuted(true)
       player.pauseVideo()
     }
   }
   const syncRef = useRef(syncPlayback)
-  const tryUnmuteRef = useRef(() => tryUnmute())
   useEffect(() => {
     syncRef.current = syncPlayback
-    tryUnmuteRef.current = () => tryUnmute()
   })
 
   // Load the player a little before the section scrolls into view, so it's ready in time.
@@ -220,14 +177,7 @@ export function VideoCarousel({ videos, className }: VideoCarouselProps) {
             events: {
               onReady: () => syncRef.current(),
               onStateChange: ({ data }) => {
-                stateRef.current = data
-                if (data === YT_PLAYING) {
-                  setPlaying(true)
-                  if (wantSoundRef.current) {
-                    wantSoundRef.current = false
-                    tryUnmuteRef.current()
-                  }
-                }
+                if (data === YT_PLAYING) setPlaying(true)
                 // Finished: move on; after the last video, loop back to the first.
                 if (data === YT_ENDED) goRef.current(1)
               },
@@ -277,10 +227,8 @@ export function VideoCarousel({ videos, className }: VideoCarouselProps) {
   useEffect(() => {
     const timer = skipTimer
     const mount = mountRef.current
-    const soundTimer = soundCheckTimer
     return () => {
       window.clearTimeout(timer.current)
-      window.clearTimeout(soundTimer.current)
       playerRef.current?.destroy()
       playerRef.current = null
       if (mount) mount.innerHTML = ''
@@ -293,8 +241,10 @@ export function VideoCarousel({ videos, className }: VideoCarouselProps) {
   useEffect(() => {
     const events = ['pointerdown', 'keydown', 'touchstart'] as const
     function enableSound() {
-      if (!visibleRef.current) return
-      tryUnmuteRef.current()
+      const player = playerRef.current
+      if (!player || !visibleRef.current || userMutedRef.current) return
+      player.unMute()
+      setMuted(false)
     }
     events.forEach((name) => window.addEventListener(name, enableSound, { passive: true }))
     return () => events.forEach((name) => window.removeEventListener(name, enableSound))
@@ -303,16 +253,10 @@ export function VideoCarousel({ videos, className }: VideoCarouselProps) {
   function toggleSound() {
     const player = playerRef.current
     if (!player) return
-    if (muted) {
-      userMutedRef.current = false
-      soundBlockedRef.current = false
-      tryUnmute({ fromButton: true })
-    } else {
-      player.mute()
-      userMutedRef.current = true
-      setMuted(true)
-      setSoundHint(false)
-    }
+    if (muted) player.unMute()
+    else player.mute()
+    userMutedRef.current = !muted
+    setMuted(!muted)
   }
 
   const current = videos[index]
@@ -435,11 +379,6 @@ export function VideoCarousel({ videos, className }: VideoCarouselProps) {
           {muted ? 'Sound on' : 'Mute'}
         </button>
       </div>
-      {soundHint && (
-        <p className="mt-3 text-center text-xs text-muted-ink" role="status">
-          Your device needs a tap on the video's own speaker icon to play sound.
-        </p>
-      )}
     </div>
   )
 }
