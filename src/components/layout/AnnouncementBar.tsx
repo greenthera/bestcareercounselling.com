@@ -13,11 +13,11 @@ export function AnnouncementBar() {
   const [dismissed, setDismissed] = useState(false)
   const today = useToday()
   const { pathname } = useLocation()
-  if (dismissed) return null
+  // No strip at all on the expo page itself: it has its own registration buttons.
+  if (dismissed || pathname.startsWith(EXPO_PATH)) return null
 
-  // Promote the expo until it's over, except on the expo page itself; then fall back
-  // to the usual seasonal message.
-  const showExpo = today.getTime() <= EXPO_LAST_DAY && !pathname.startsWith(EXPO_PATH)
+  // Promote the expo until it's over, then fall back to the usual seasonal message.
+  const showExpo = today.getTime() <= EXPO_LAST_DAY
 
   return (
     <div className="flex items-center justify-center gap-3 bg-brand-green px-4 py-2 text-center text-sm text-warm-white" role="status">

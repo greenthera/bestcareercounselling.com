@@ -39,11 +39,11 @@ describe('AnnouncementBar', () => {
     )
   })
 
-  it('shows the seasonal message instead on the expo page itself', () => {
+  it('hides the strip entirely on the expo page itself', () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(new Date('2026-12-07T10:00:00+05:30'))
     renderAt('/events/best-mba-expo-2026')
-    expect(screen.queryByRole('link', { name: /register now/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
   })
 
   it('goes back to the seasonal message after the expo', () => {
