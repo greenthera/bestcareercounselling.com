@@ -1,5 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom'
 import { AnnouncementBar } from './AnnouncementBar'
+import { StickyTop } from './StickyTop'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import { MobileBottomBar } from './MobileBottomBar'
@@ -21,8 +22,10 @@ export function Layout() {
     <div className={`flex min-h-screen flex-col ${showBottomBar ? 'pb-16 md:pb-0' : ''}`}>
       <LocalBusinessSchema />
       <WebSiteSchema />
-      <AnnouncementBar />
-      <Header />
+      <StickyTop>
+        <AnnouncementBar />
+        <Header />
+      </StickyTop>
       <main className="flex-1">
         <Outlet />
       </main>

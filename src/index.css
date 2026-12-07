@@ -28,6 +28,11 @@
 }
 
 @layer base {
+  /* In-page jump links land just below the pinned strip + menu bar (height set by StickyTop). */
+  html {
+    scroll-padding-top: calc(var(--sticky-top-height, 7rem) + 0.75rem);
+  }
+
   :root {
     --background: 60 60% 99%;
     --foreground: 160 40% 6%;

@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { to: '/who-we-are', label: 'Who We Are' },
   { to: '/what-we-do', label: 'What We Do' },
   { to: '/contact-us', label: 'Contact Us' },
+  { to: '/events/best-mba-expo-2026', label: 'Best MBA Expo 2026', highlight: true },
 ]
 
 export function Footer() {
@@ -40,9 +41,24 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               {NAV_LINKS.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="text-warm-white/75 transition-colors hover:text-brand-yellow">
-                    {link.label}
-                  </Link>
+                  {link.highlight ? (
+                    // Upcoming event: yellow, with a small raised yellow "Register" tag.
+                    <Link
+                      to={link.to}
+                      data-location="footer-expo"
+                      className="group inline-flex items-center gap-2 font-semibold text-brand-yellow transition-colors hover:text-warm-white"
+                    >
+                      {link.label}
+                      {/* Yellow tag; a soft halo fades out from its edges (the tag itself stays still). */}
+                      <span className="relative -top-1.5 animate-tag-glow rounded-[3px] bg-brand-yellow px-1.5 py-[3px] text-[10px] font-bold uppercase leading-none tracking-[0.14em] text-ink motion-reduce:animate-none">
+                        Register
+                      </span>
+                    </Link>
+                  ) : (
+                    <Link to={link.to} className="text-warm-white/75 transition-colors hover:text-brand-yellow">
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

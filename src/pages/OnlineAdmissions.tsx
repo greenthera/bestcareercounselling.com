@@ -291,7 +291,7 @@ export default function OnlineAdmissions() {
             </div>
           </Reveal>
 
-          <div id="match" className="scroll-mt-28">
+          <div id="match">
             <Reveal delay={120} className="rounded-[2rem] border border-neutral-border bg-white p-6 shadow-lg md:p-8">
               <UniversityMatchForm />
             </Reveal>

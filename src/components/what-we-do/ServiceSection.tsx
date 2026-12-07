@@ -37,7 +37,7 @@ export function ServiceSection({ service }: ServiceSectionProps) {
   const faqs = whatWeDoFaqCategories.find((category) => category.title === faqCategoryTitle)?.faqs
 
   return (
-    <section id={service.id} className="mx-auto max-w-3xl scroll-mt-36 px-4 py-10 md:px-8 md:py-14">
+    <section id={service.id} className="mx-auto max-w-3xl px-4 py-10 md:px-8 md:py-14">
       <ServiceSchema
         name={heading}
         description={service.description}

@@ -65,4 +65,13 @@ describe('Footer', () => {
     expect(screen.getByRole('link', { name: 'After 10th' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Career Change' })).toBeInTheDocument()
   })
+
+  it('links to the Best MBA Expo 2026 page', () => {
+    render(
+      <MemoryRouter>
+        <Footer />
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('link', { name: /best mba expo 2026.*register/i })).toHaveAttribute('href', '/events/best-mba-expo-2026')
+  })
 })

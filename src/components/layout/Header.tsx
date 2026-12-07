@@ -18,7 +18,7 @@ export function Header() {
   }, [])
 
   return (
-    <header className="sticky top-0 z-50 px-3 pt-3 md:px-6 md:pt-4">
+    <header className="relative px-3 pt-3 md:px-6 md:pt-4">
       <div
         className={`mx-auto flex max-w-7xl items-center justify-between rounded-full border border-neutral-border bg-white/75 px-4 py-2.5 backdrop-blur-md transition-shadow md:px-6 ${
           scrolled ? 'shadow-md' : 'shadow-sm'

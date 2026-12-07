@@ -496,7 +496,7 @@ export default function BestMbaExpo2026() {
       </section>
 
       {/* Participating institutions */}
-      <section id="institutions" className="scroll-mt-24 px-4 py-6 md:px-8 md:py-8">
+      <section id="institutions" className="px-4 py-6 md:px-8 md:py-8">
         <div className="mx-auto max-w-7xl rounded-[2rem] bg-soft-cream px-6 py-14 md:px-10 md:py-16">
           <div className="grid gap-8 lg:grid-cols-3">
             <Reveal className="lg:sticky lg:top-28 lg:self-start">
@@ -831,7 +831,7 @@ export default function BestMbaExpo2026() {
         </div>
       </section>
       {/* Registration */}
-      <section id="register" className="scroll-mt-24 px-4 py-6 md:px-8 md:py-8">
+      <section id="register" className="px-4 py-6 md:px-8 md:py-8">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-green px-6 py-12 text-warm-white md:px-10 md:py-16">
           <div className="relative grid gap-10 lg:grid-cols-2 lg:items-center">
             <Reveal>

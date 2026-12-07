@@ -86,6 +86,13 @@ export default {
           '0%, 100%': { opacity: '0.5' },
           '50%': { opacity: '1' },
         },
+        // Footer expo "Register" tag: the tag stays still; a soft yellow halo spreads out
+        // from its edges and fades, then rests before the next one.
+        'tag-glow': {
+          '0%': { boxShadow: '0 0 0 0 rgba(255,204,1,0.6)' },
+          '60%': { boxShadow: '0 0 0 6px rgba(255,204,1,0)' },
+          '100%': { boxShadow: '0 0 0 6px rgba(255,204,1,0)' },
+        },
         marquee: {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
@@ -97,6 +104,7 @@ export default {
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
+        'tag-glow': 'tag-glow 2.2s ease-out infinite',
         'accordion-up': 'accordion-up 0.2s ease-out',
         float: 'float 6s ease-in-out infinite',
         'float-slow': 'float-slow 8s ease-in-out infinite',
