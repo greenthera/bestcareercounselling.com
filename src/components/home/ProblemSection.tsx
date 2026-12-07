@@ -31,7 +31,7 @@ const PROBLEMS = [
 
 export function ProblemSection() {
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-10 pt-16 md:px-8 md:pb-14 md:pt-24">
+    <section className="mx-auto max-w-7xl px-4 pb-10 pt-[72px] md:px-8 md:pb-14 md:pt-[88px]">
       <Reveal className="mx-auto max-w-xl text-center">
         <h2 className="text-3xl font-bold text-ink md:text-4xl">
           Sound <span className="text-brand-green">familiar</span>?

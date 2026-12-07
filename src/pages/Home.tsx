@@ -1,5 +1,6 @@
 import { Hero } from '@/components/home/Hero'
 import { TrustStrip } from '@/components/trust/TrustStrip'
+import { ExpoPromo } from '@/components/home/ExpoPromo'
 import { ProblemSection } from '@/components/home/ProblemSection'
 import { WhoWeHelp } from '@/components/home/WhoWeHelp'
 import { HowItWorks } from '@/components/home/HowItWorks'
@@ -20,6 +21,7 @@ export default function Home() {
       <PageSeo {...pageSeo.home} />
       <Hero />
       <TrustStrip />
+      <ExpoPromo />
       <ProblemSection />
       <WhoWeHelp />
       <HowItWorks />
