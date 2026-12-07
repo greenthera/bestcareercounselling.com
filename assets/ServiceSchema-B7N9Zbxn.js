@@ -1,0 +1,1 @@
+import{a as e,r as t}from"./utils-Be2pqhdh.js";import{i as n,o as r}from"./index-ClfgmmpX.js";var i=t();function a({name:t,description:a,path:o,areaServed:s=[`Surat`,`Gujarat`]}){return(0,i.jsx)(r,{data:{"@context":`https://schema.org`,"@type":`Service`,serviceType:t,name:t,description:a,provider:{"@id":n},areaServed:s,url:`${e}${o}`}})}export{a as t};
